@@ -1,5 +1,3 @@
 .placeholder-logo{
-  max-width: 230px;
-  margin: 0 auto;
-  padding-bottom: 50px;
+  @apply max-w-[230px] my-0 mx-auto pb-[50px];
 }

@@ -93,9 +93,6 @@ module DecidimTurku
         ::Decidim::Budgets::BudgetInformationModalCell.include(
           BudgetInformationModalExtensions
         )
-        ::Decidim::Budgets::ProjectListItemCell.include(
-          ProjectListItemCellExtensions
-        )
         ::Decidim::Budgets::BudgetsListCell.include(
           BudgetsListCellExtensions
         )

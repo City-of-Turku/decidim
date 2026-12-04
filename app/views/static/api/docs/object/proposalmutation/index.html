@@ -1,18 +1,12 @@
 <div class="content"><h1>
 <a id="proposalmutation" class="anchor" href="#proposalmutation" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>ProposalMutation</h1>
-<p>a proposal which includes its available mutations</p>
+<p>A proposal which includes its available mutations</p>
 <h2>
 <a id="fields" class="anchor" href="#fields" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Fields</h2>
 <div class="field-entry ">
-  <span id="id" class="field-name anchored">id (<code><a href="/api/docs/scalar/id">ID!</a></code>)</span>
-  <div class="description-wrapper">
-   <p>Proposal's unique ID</p>
-  </div>
-</div>
-<div class="field-entry ">
   <span id="answer" class="field-name anchored">answer (<code><a href="/api/docs/object/proposal">Proposal</a></code>)</span>
   <div class="description-wrapper">
-   <p>Answer to a proposal</p>
+   <p>Answers a proposal</p>
      <table class="arguments">
   <thead>
   <tr>
@@ -23,48 +17,38 @@
   </thead>
   <tbody>
   <tr>
-  <td><code class="anchored">state</code></td>
+  <td><code class="anchored">input</code></td>
   <td>
-    <code><a href="/api/docs/scalar/string">String!</a></code>
+    <code><a href="/api/docs/input_object/answerinput">AnswerInput!</a></code>
   </td>
   <td>
-    <p>The answer status in which the proposal is in. Can be one of 'accepted', 'rejected' or 'evaluating'</p>
+    <p>Parameters for Answer</p>
    </td>
   </tr>
+  </tbody>
+</table>
+  </div>
+</div>
+<div class="field-entry ">
+  <span id="updateclassifications" class="field-name anchored">updateClassifications (<code><a href="/api/docs/object/proposal">Proposal</a></code>)</span>
+  <div class="description-wrapper">
+   <p>Updates a proposal's classifications</p>
+     <table class="arguments">
+  <thead>
   <tr>
-  <td><code class="anchored">answerContent</code></td>
-  <td>
-    <code><a href="/api/docs/scalar/json">JSON</a></code>
-  </td>
-  <td>
-    <p>The answer feedback for the status for this proposal</p>
-   </td>
+    <th>Argument</th>
+    <th>Type</th>
+    <th>Description</th>
   </tr>
+  </thead>
+  <tbody>
   <tr>
-  <td><code class="anchored">cost</code></td>
+  <td><code class="anchored">input</code></td>
   <td>
-    <code><a href="/api/docs/scalar/float">Float</a></code>
+    <code><a href="/api/docs/input_object/updateproposalclassificationsinput">UpdateProposalClassificationsInput!</a></code>
   </td>
   <td>
-    <p>Estimated cost of the proposal</p>
-   </td>
-  </tr>
-  <tr>
-  <td><code class="anchored">costReport</code></td>
-  <td>
-    <code><a href="/api/docs/scalar/json">JSON</a></code>
-  </td>
-  <td>
-    <p>Report on expenses</p>
-   </td>
-  </tr>
-  <tr>
-  <td><code class="anchored">executionPeriod</code></td>
-  <td>
-    <code><a href="/api/docs/scalar/json">JSON</a></code>
-  </td>
-  <td>
-    <p>Report on the execution perioid</p>
+    <p>Parameters for UpdateProposalClassifications</p>
    </td>
   </tr>
   </tbody>
@@ -264,13 +248,6 @@
       <li>
         <a href="/api/docs/object/commentmutation/" class="sidebar-link">
           CommentMutation
-        </a>
-      </li>
-      
-        
-      <li>
-        <a href="/api/docs/object/commentable/" class="sidebar-link">
-          Commentable
         </a>
       </li>
       
@@ -500,6 +477,13 @@
       
         
       <li>
+        <a href="/api/docs/object/participatoryspacemanifest/" class="sidebar-link">
+          ParticipatorySpaceManifest
+        </a>
+      </li>
+      
+        
+      <li>
         <a href="/api/docs/object/post/" class="sidebar-link">
           Post
         </a>
@@ -572,6 +556,13 @@
       <li>
         <a href="/api/docs/object/proposalsmutation/" class="sidebar-link">
           ProposalsMutation
+        </a>
+      </li>
+      
+        
+      <li>
+        <a href="/api/docs/object/quantifiabletranslatedfield/" class="sidebar-link">
+          QuantifiableTranslatedField
         </a>
       </li>
       
@@ -1025,6 +1016,20 @@
       
       
       <li>
+        <a href="/api/docs/input_object/answerinput/" class="sidebar-link">
+          AnswerInput
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/api/docs/input_object/answerproposalattributes/" class="sidebar-link">
+          AnswerProposalAttributes
+        </a>
+      </li>
+      
+      
+      <li>
         <a href="/api/docs/input_object/attachmentattributes/" class="sidebar-link">
           AttachmentAttributes
         </a>
@@ -1132,6 +1137,13 @@
       <li>
         <a href="/api/docs/input_object/resultattributes/" class="sidebar-link">
           ResultAttributes
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/api/docs/input_object/updateproposalclassificationsinput/" class="sidebar-link">
+          UpdateProposalClassificationsInput
         </a>
       </li>
       
@@ -1251,6 +1263,13 @@
       <li>
         <a href="/api/docs/directive/include/" class="sidebar-link">
           include
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/api/docs/directive/oneof/" class="sidebar-link">
+          oneOf
         </a>
       </li>
       

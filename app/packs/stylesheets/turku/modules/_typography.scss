@@ -8,24 +8,21 @@ a,
 }
 
 .section-heading{
-  letter-spacing: normal;
-  text-transform: none;
-  font-size: 1.5em;
+  @apply tracking-normal normal-case text-[1.5em];
 
   &::before{
-    display: none;
+    @apply hidden;
   }
 }
 
 .subheading1{
-  text-align: left;
-  margin: 0;
+  @apply text-left m-0;
 }
 
 .page-title{
-  margin-bottom: 1rem;
+  @apply mb-1;
 }
 
 .page-title-wrapper{
-  text-align: left;
+  @apply text-left;
 }

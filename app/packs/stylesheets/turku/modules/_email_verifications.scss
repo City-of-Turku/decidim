@@ -1,11 +1,14 @@
+$dark-gray: #3b4557;
+
 .tunnistamo-verification-code{
   input[type="text"]{
-    height: 3rem;
+    @apply h-12;
   }
 
   .input-group-label{
+    @apply border-r-0;
+
     background-color: $medium-gray;
     border: 1px solid $dark-gray;
-    border-right: 0;
   }
 }

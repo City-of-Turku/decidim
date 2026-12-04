@@ -19,13 +19,13 @@
 }
 
 a.button{
-  text-decoration: none;
+  @apply no-underline;
 }
 
 .button--sc{
-  text-transform: none;
+  @apply normal-case;
 }
 
 .turku-vote-item{
-  border-radius: 4px;
+  @apply rounded-sm;
 }

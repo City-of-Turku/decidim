@@ -3,6 +3,7 @@
 }
 
 .wrapper--inner{
+  @apply pt-4;
+
   background: $turku-grey;
-  padding-top: 1rem;
 }

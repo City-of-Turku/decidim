@@ -3,16 +3,16 @@ $active-item-color: $black;
 
 #voting-help{
   .reveal__header{
-    border: hidden;
+    @apply border-hidden;
 
     .subtitle{
-      font-size: 1.2rem;
+      @apply text-[1.2rem];
     }
   }
 
   .voting-help-item{
-    @include breakpoint(medium down){
-      margin: 1rem 0;
+    @media (max-width: 1024px){
+      @apply my-4 mx-0;
     }
 
     .circle{
@@ -25,36 +25,27 @@ $active-item-color: $black;
         }
       }
 
-      display: block;
-      position: relative;
-      border: 2px solid $passive-item-color;
-      border-radius: 50%;
-      width: 150px;
-      height: 150px;
-      left: 10px;
+      @apply block relative rounded-[50%] w-[150px] h-[150px] left-2.5;
 
-      @include breakpoint(medium down){
-        left: 20%;
+      border: 2px solid $passive-item-color;
+
+      @media (max-width: 1024px){
+        @apply left-[20%];
       }
 
       svg{
-        display: block;
-        position: relative;
+        @apply block relative top-[23px] left-[22px] w-[100px] h-[100px];
+
         fill: $passive-item-color;
-        top: 23px;
-        left: 22px;
-        width: 100px;
-        height: 100px;
       }
     }
 
     .help-description{
-      margin-top: .5rem;
-      font-size: 1.2rem;
+      @apply mt-2 text-[1.2rem];
 
       span{
         &.strong{
-          font-weight: 800;
+          @apply font-extrabold;
         }
       }
 
@@ -62,11 +53,9 @@ $active-item-color: $black;
         color: $active-item-color;
       }
 
+      @apply flex flex-col items-center text-center;
+
       color: $passive-item-color;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
     }
   }
 }

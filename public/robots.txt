@@ -1,3 +1,4 @@
-# See http://www.robotstxt.org/robotstxt.html for documentation on how to use the robots.txt file
+# the following adds a rule for all bots to not index any page that contains a profile or search
 User-agent: *
-Disallow: /users/sign_in
+Disallow: /profiles/
+Disallow: /search

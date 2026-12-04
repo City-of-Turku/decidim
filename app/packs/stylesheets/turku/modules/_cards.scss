@@ -1,3 +1,9 @@
+$grid-column-gutter: (
+  small: 20px,
+  medium: 30px,
+);
+$medium-gray: #adadad;
+$border: 1px solid $medium-gray !default;
 $card-bg: $white !default;
 
 $card-margin-bottom: map-get($grid-column-gutter, medium);
@@ -19,27 +25,36 @@ $card-padding: 1.5rem;
   border-radius: $card-border-radius;
   overflow: hidden;
 
-  @include modifiers(border-top-color, (muted: rgba($muted, .3))){
+  &.muted {
+    border-top-color: rgba($muted, .3);
     border-top-width: $card-border-top-width;
   }
 
-  &:hover{
-    @include modifiers(border-color, (muted: rgba($muted, .3)));
+  &:hover {
+    &.muted {
+      border-color: rgba($muted, .3);
+    }
+  }
+
+  &:hover {
+    &.muted {
+      border-color: rgba($muted, .3);
+    }
   }
 
   &.turku-notopborder{
-    border-top: 0;
+    @apply border-t-0;
   }
 }
 
 // The .comment-thread extends the .card class above. This would hide the
 // context menu for the element.
 .comment-thread{
-  overflow: visible;
+  @apply overflow-visible;
 }
 
 a.card{
-  text-decoration: none;
+  @apply no-underline;
 }
 
 .card--secondary,
@@ -62,62 +77,48 @@ a.card{
 .card-data__item{
   &.creation_date_status{
     strong{
-      text-transform: none;
+      @apply normal-case;
     }
   }
 }
 
 .card--list.card--list--budgets{
-  display: flex;
-  flex-direction: column;
-  border: 0;
+  @apply flex flex-col border-none md:flex-row;
 
   .card--list__item{
-    flex-direction: column;
+    @apply flex flex-col mt-4 pl-0;
+
     border: $border;
     border-radius: $card-border-radius;
-    margin-top: 1rem;
-    padding-left: 0;
-
-    @include breakpoint(medium){
-      flex-direction: row;
-    }
 
     &:first-child{
-      margin-top: 0;
+      @apply mt-0;
     }
 
     .card--list__data{
-      flex-basis: 30%;
-
-      @include breakpoint(large){
-        flex-basis: 20%;
-      }
+      @apply basis-[30%] lg:basis-1/5;
     }
   }
 
   .card--list__text{
-    flex-direction: column;
-    place-items: stretch;
-    padding-left: $card-padding-small;
-    width: 100%;
+    @apply flex flex-col place-items-stretch w-full md:w-auto;
 
-    @include breakpoint(medium){
+    padding-left: $card-padding-small;
+
+    @media (min-width: 640px) {
       padding-left: $card-padding;
-      width: auto;
     }
 
     .card--list__heading{
       .card--list__check{
-        display: inline-block;
-        top: -2px;
+        @apply inline-block -top-[2px];
       }
     }
 
     .card-list__description{
       p{
         &:last-child{
-          margin-bottom: 0;
+          @apply mb-0;
         }
       }
     }
@@ -127,12 +128,11 @@ a.card{
 // This is the list of budgeting projects
 .budget-list{
   .card-list__description{
-    margin-bottom: 0;
+    @apply mb-0;
   }
 
   .budget-list__text{
     // Without this, some of the items could be unclicable in mobile.
-    word-wrap: break-word;
-    overflow-wrap: anywhere;
+    @apply break-words;
   }
 }

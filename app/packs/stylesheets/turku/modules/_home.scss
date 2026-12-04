@@ -7,7 +7,8 @@
 }
 
 .subhero-cta{
-  margin-top: 2rem;
+  @apply mt-8;
+
   font-size: $lead-font-size;
 }
 
@@ -16,21 +17,5 @@
 }
 
 .hero__container{
-  padding: 3rem 0;
-
-  @include breakpoint(medium){
-    padding: 4rem 0;
-  }
-
-  @include breakpoint(mediumlarge){
-    padding: 5rem 0;
-  }
-
-  @include breakpoint(large){
-    padding: 6rem 0;
-  }
-
-  @include breakpoint(xlarge){
-    padding: 9rem 0;
-  }
+  @apply py-12 px-0 sm:py-16 min-[900px]:py-20 lg:py-24 xl:py-36 ;
 }

@@ -23,26 +23,23 @@ $footer-color: $white;
 }
 
 .main-footer__logo{
-  max-width: 250px;
+  @apply max-w-[250px]
 }
 
 .main__footer__nav{
-  text-align: left;
+  @apply text-left;
 }
 
 .footer-nav{
   li{
-    display: block;
+    @apply block;
   }
 }
 
 .cc-badge{
-  margin-right: .5rem;
+  @apply mr-2;
 }
 
 .decidim-logo{
-  display: block;
-  width: 140px;
-  margin-right: auto;
-  margin-left: auto;
+  @apply block w-[140px] mx-auto;
 }

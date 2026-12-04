@@ -9,6 +9,8 @@ $navbar-active-color: $white;
 $navbar-active-bg: $navbar-bg-hover;
 $navbar-active-shadow-small: inset 4px 0 0 0 var(--primary);
 $navbar-active-shadow-medium: inset 0 4px 0 0 var(--primary);
+$light-gray: #eee;
+$dark-medium-gray: #3d393c;
 
 .navbar{
   background: $navbar-bg;
@@ -17,15 +19,15 @@ $navbar-active-shadow-medium: inset 0 4px 0 0 var(--primary);
 
 .logo-wrapper{
   img{
-    width: 113px;
+    @apply w-[113px];
   }
 }
 
 .main-nav__link{
   a{
+    @apply no-underline font-semibold;
+
     color: $navbar-color;
-    text-decoration: none;
-    font-weight: 600;
 
     &.hover,
     &:hover,
@@ -38,7 +40,8 @@ $navbar-active-shadow-medium: inset 0 4px 0 0 var(--primary);
 
   &.main-nav__link--active{
     a{
-      box-shadow: none;
+      @apply shadow-none;
+
       background: $navbar-bg-active;
 
       &.hover,
@@ -52,14 +55,13 @@ $navbar-active-shadow-medium: inset 0 4px 0 0 var(--primary);
 }
 
 .topbar__user__login{
-  text-align: right;
-  line-height: 1.2;
+  @apply text-right leading-[1.2];
 
   a{
     color: $topbar-link-color;
 
     &:hover{
-      text-decoration: underline;
+      @apply underline;
     }
 
     &:hover,
@@ -69,16 +71,16 @@ $navbar-active-shadow-medium: inset 0 4px 0 0 var(--primary);
   }
 
   a:first-of-type::before{
-    display: none;
+    @apply hidden;
   }
 }
 
 .topbar > .topbar__user__logged{
-  display: block;
+  @apply block;
 }
 
 .topbar__search{
-  position: relative;
+  @apply relative;
 
   input{
     color: $input-color;
@@ -87,12 +89,13 @@ $navbar-active-shadow-medium: inset 0 4px 0 0 var(--primary);
     border-radius: $input-radius 0 0 $input-radius;
 
     &:focus{
+      @apply shadow-none;
+
       color: $input-color;
       background: $input-background-focus;
-      box-shadow: none;
     }
 
-    @include breakpoint(medium){
+    @media (min-width: 640px){
       background: $input-background;
     }
   }
@@ -102,7 +105,7 @@ $navbar-active-shadow-medium: inset 0 4px 0 0 var(--primary);
       background-color: $navbar-active-bg;
       color: $white;
 
-      @include breakpoint(medium){
+      @media (min-width: 640px){
         background: var(--primary);
       }
     }
@@ -135,7 +138,7 @@ $navbar-active-shadow-medium: inset 0 4px 0 0 var(--primary);
     color: $topbar-link-color;
 
     &:hover{
-      text-decoration: underline;
+      @apply underline;
     }
 
     &:hover,
@@ -152,14 +155,14 @@ $navbar-active-shadow-medium: inset 0 4px 0 0 var(--primary);
     > ul > li > a{
       color: $white;
 
-      @include breakpoint(medium){
+      @media (min-width: 640px){
         color: $topbar-link-color;
       }
 
       &::after{
         border-top-color: $white !important;
 
-        @include breakpoint(medium){
+        @media (min-width: 640px){
           border-top-color: $topbar-link-color !important;
         }
       }
@@ -168,7 +171,7 @@ $navbar-active-shadow-medium: inset 0 4px 0 0 var(--primary);
       &:focus{
         color: $white;
 
-        @include breakpoint(medium){
+        @media (min-width: 640px){
           color: $topbar-link-color-hover;
         }
       }
@@ -177,19 +180,21 @@ $navbar-active-shadow-medium: inset 0 4px 0 0 var(--primary);
 }
 
 .topbar__admin__link a{
+  @apply no-underline;
+
   color: $topbar-link-color;
-  text-decoration: none;
 
   &:hover,
   &:focus{
+    @apply underline;
+
     color: $topbar-link-color-hover;
-    text-decoration: underline;
   }
 }
 
 a.topbar__notifications,
 a.topbar__conversations{
-  text-decoration: none;
+  @apply no-underline;
 
   &:hover,
   &:focus{
@@ -205,10 +210,9 @@ a.topbar__conversations{
 
 /* Main nav */
 .main-nav ul{
-  @include breakpoint(medium){
+  @media (min-width: 640px){
     > li{
-      flex: 0 auto;
-      margin-right: 2rem;
+      @apply flex-initial mr-8;
     }
   }
 }

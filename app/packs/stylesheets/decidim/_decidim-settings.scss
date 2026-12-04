@@ -15,12 +15,17 @@ $body-font-family: Arial, sans-serif;
 $header-font-family: $body-font-family;
 $muted: lighten($turku-grey, 20) !default;
 $anchor-color: $turku-dark-blue;
+$anchor-color-hover: scale-color($anchor-color, $lightness: -14%);
 $anchor-text-decoration: none;
 $anchor-text-decoration-hover: underline;
 $anchor-font-weight: 600;
 $anchor-outline-focus: 2px solid $turku-highlight;
 $lead-font-size: 150%;
 $lead-font-weight: normal;
+$input-color: $black;
+$input-background: $white;
+$input-background-focus: $white;
+$input-radius: $global-radius;
 
 // Titlebar
 $titlebar-background: $white;
