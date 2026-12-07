@@ -13,13 +13,18 @@ gem "decidim-apiext", github: "City-of-Turku/decidim-module-apiext", branch: "re
 gem "decidim-apifiles", github: "mainio/decidim-module-apifiles", branch: "release/0.27-stable"
 gem "decidim-privacy", github: "mainio/decidim-module-privacy", branch: "release/0.27-stable"
 gem "decidim-term_customizer", github: "mainio/decidim-module-term_customizer", branch: "release/0.27-stable"
-gem "decidim-tunnistamo", github: "mainio/decidim-module-tunnistamo", branch: "main"
+gem "decidim-tunnistamo", github: "mainio/decidim-module-tunnistamo", branch: "release/0.27-stable"
 gem "omniauth-tunnistamo", github: "mainio/omniauth-tunnistamo", branch: "main"
 
 # Maintenance patches required for 0.27
 gem "decidim-patches", github: "mainio/decidim-module-patches"
 
 gem "bootsnap", "~> 1.18"
+
+gem "json", "~> 2.9"
+
+# This locks nokogiri to a version < 1.17 so it doesn't cause issues
+gem "nokogiri", "1.16.8"
 
 gem "puma", "~> 5.6.8"
 

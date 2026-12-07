@@ -13,14 +13,15 @@ module Turku
       let(:current_user) { create(:user, :confirmed, :admin, organization: current_organization) }
       let(:user) { create(:user, :confirmed, organization: current_organization) }
       let!(:model) do
-        create(
-          :action_log,
-          user: user,
+        Decidim::ActionLog.create!(
+          organization: current_organization,
+          user_id: user.id,
+          user_type: user.class.polymorphic_name,
           action: action,
           resource: resource,
-          extra: extra,
           visibility: visibility,
-          created_at: 1.minute.ago
+          created_at: 1.minute.ago,
+          extra: extra
         )
       end
       let(:action) { "publish" }

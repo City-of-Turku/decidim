@@ -8,7 +8,7 @@ module Decidim
     describe ProposalMutationType do
       include_context "with a graphql class type"
 
-      let(:user) { create(:user, :admin, :confirmed, organization: current_organization) }
+      let(:current_user) { create(:user, :confirmed, organization: current_organization) }
       let(:model) { create(:proposal) }
       let(:state) { %w(accepted evaluating rejected).sample }
       let(:answer_en) { ::Faker::Lorem.paragraph }
@@ -19,12 +19,16 @@ module Decidim
         %(
           {
             answer(
-              state: "#{state}",
-              answerContent:
-              {
-                en: \"#{answer_en}\",
-                fi: \"#{answer_fi}\",
-                sv: \"#{answer_sv}\"
+              input: {
+                attributes: {
+                  state: "#{state}",
+                  answerContent:
+                  {
+                    en: \"#{answer_en}\",
+                    fi: \"#{answer_fi}\",
+                    sv: \"#{answer_sv}\"
+                  }
+                }
               }
             )
             {
@@ -44,17 +48,13 @@ module Decidim
       context "when non admin user is logged in" do
         describe "try to answer to porposal" do
           it "raises error" do
-            expect { response }.to raise_error(Decidim::Proposals::ActionForbidden)
+            expect { response }.to raise_error(Decidim::Apiext::ActionForbidden)
           end
         end
       end
 
       context "when admin is logged in" do
-        before do
-          # rubocop:disable RSpec/AnyInstance
-          allow_any_instance_of(described_class).to receive(:current_user).and_return(user)
-          # rubocop:enable RSpec/AnyInstance
-        end
+        let(:current_user) { create(:user, :admin, :confirmed, organization: current_organization) }
 
         describe "answer to proposal" do
           it "changes proposals state" do
@@ -75,17 +75,21 @@ module Decidim
             %(
               {
                 answer(
-                  state: "accepted"
-                  cost: #{cost}
-                  costReport: {
-                    en: \"#{cost_report[:en]}\",
-                    fi: \"#{cost_report[:fi]}\",
-                    sv: \"#{cost_report[:sv]}\"
-                  }
-                  executionPeriod: {
-                    en: \"#{execution_period[:en]}\",
-                    fi: \"#{execution_period[:fi]}\",
-                    sv: \"#{execution_period[:sv]}\"
+                  input: {
+                    attributes: {
+                      state: "accepted"
+                      cost: #{cost}
+                      costReport: {
+                        en: \"#{cost_report[:en]}\",
+                        fi: \"#{cost_report[:fi]}\",
+                        sv: \"#{cost_report[:sv]}\"
+                      }
+                      executionPeriod: {
+                        en: \"#{execution_period[:en]}\",
+                        fi: \"#{execution_period[:fi]}\",
+                        sv: \"#{execution_period[:sv]}\"
+                      }
+                    }
                   }
                 )
                 {

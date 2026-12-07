@@ -15,13 +15,19 @@ module Decidim
       context "when user has voted" do
         let(:identity) { create(:identity, user: user, provider: "tunnistamo", uid: "12345") }
         let(:oid) { SecureRandom.uuid }
+        # Have to use a manual creation for actionlogs since apiext changes the belongs_to user connection
+        # to polymorphic
         let!(:action_log) do
-          create(
-            :action_log,
-            user: user,
+          Decidim::ActionLog.create!(
+            organization: current_organization,
+            user_id: user.id,
+            user_type: user.class.polymorphic_name,
             action: "checkout",
             resource: order,
-            visibility: visibility
+            component: component,
+            participatory_space: component.participatory_space,
+            visibility: visibility,
+            extra: {}
           )
         end
         let(:visibility) { "private-only" }
