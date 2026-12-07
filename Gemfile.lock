@@ -28,12 +28,29 @@ GIT
       decidim-core (~> 0.28.0)
 
 GIT
+  remote: https://github.com/mainio/decidim-module-nav.git
+  revision: 331c305eee139d4e7b40c67c11015cda94cabdb3
+  branch: release/0.28-stable
+  specs:
+    decidim-nav (0.28.0)
+      decidim-core (~> 0.28.0)
+
+GIT
   remote: https://github.com/mainio/decidim-module-privacy.git
   revision: 5e3529ef2d4767a40143825f632dd3bc308e999b
   branch: release/0.28-stable
   specs:
     decidim-privacy (0.28.0)
       decidim-core (~> 0.28.0)
+
+GIT
+  remote: https://github.com/mainio/decidim-module-simple_ui.git
+  revision: 02333bcbb3e9d219eaf7d3ef56cb7751fa0e9b6d
+  branch: release/0.28-stable
+  specs:
+    decidim-simple_ui (0.28.0)
+      decidim-core (~> 0.28.0)
+      text-hyphen (~> 1.5)
 
 GIT
   remote: https://github.com/mainio/decidim-module-term_customizer.git
@@ -999,6 +1016,7 @@ GEM
     temple (0.10.7)
     terminal-table (4.1.0)
       unicode-display_width (>= 1.1.1, < 4)
+    text-hyphen (1.6.0)
     thor (1.5.0)
     tilt (2.10.0)
     timeout (0.6.1)
@@ -1079,7 +1097,9 @@ DEPENDENCIES
   decidim-apiext!
   decidim-apifiles!
   decidim-dev (~> 0.28.0)
+  decidim-nav!
   decidim-privacy!
+  decidim-simple_ui!
   decidim-term_customizer!
   decidim-tunnistamo!
   dotenv-rails (~> 3.0)

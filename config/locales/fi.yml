@@ -214,6 +214,9 @@ fi:
           tunnistamo: Tunnistaudu ja kirjaudu äänestämään
           twitter: Kirjaudu sisään Twitter-tunnuksella
         sign_in_with_omniauth: Kirjaudu tilillesi sosiaalisen median tunnuksilla (äänestys ei ole mahdollista)
+      omniauth:
+        tunnistamo:
+          sign_in_button: Tunnistaudu Tunnistamo-tunnuksella
   layouts:
     decidim:
       data_consent:

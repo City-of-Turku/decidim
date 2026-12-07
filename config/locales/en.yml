@@ -214,6 +214,9 @@ en:
           tunnistamo: Identify yourself and sign in to vote
           twitter: Sign in with Twitter
         sign_in_with_omniauth: Sign in with your social media account (not possible to vote)
+      omniauth:
+        tunnistamo:
+          sign_in_button: Sign in with Tunnistamo
   layouts:
     decidim:
       data_consent:

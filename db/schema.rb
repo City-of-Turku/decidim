@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2026_12_03_065926) do
+ActiveRecord::Schema.define(version: 2026_12_04_112810) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "ltree"
@@ -645,6 +645,7 @@ ActiveRecord::Schema.define(version: 2026_12_03_065926) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "salt"
+    t.boolean "requires_tos_agreement", default: false
     t.index ["questionnaire_for_type", "questionnaire_for_id"], name: "index_decidim_forms_questionnaires_questionnaire_for"
   end
 
@@ -941,6 +942,32 @@ ActiveRecord::Schema.define(version: 2026_12_03_065926) do
     t.index ["decidim_reportable_type", "decidim_reportable_id"], name: "decidim_moderations_reportable", unique: true
     t.index ["hidden_at"], name: "decidim_moderations_hidden_at"
     t.index ["report_count"], name: "decidim_moderations_report_count"
+  end
+
+  create_table "decidim_nav_link_rules", force: :cascade do |t|
+    t.integer "position", default: 0, null: false
+    t.integer "rule_type", default: 0
+    t.integer "source", default: 0
+    t.integer "operator", default: 0
+    t.string "value"
+    t.bigint "decidim_nav_link_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["decidim_nav_link_id"], name: "index_decidim_nav_link_rules_on_decidim_nav_link_id"
+  end
+
+  create_table "decidim_nav_links", force: :cascade do |t|
+    t.bigint "navigable_id"
+    t.integer "parent_id"
+    t.jsonb "title"
+    t.jsonb "href"
+    t.string "target"
+    t.integer "weight"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "navigable_type", null: false
+    t.index ["navigable_id", "navigable_type"], name: "decidim_nav_links_navigable"
+    t.index ["parent_id"], name: "index_decidim_nav_links_on_parent_id"
   end
 
   create_table "decidim_newsletters", id: :serial, force: :cascade do |t|
