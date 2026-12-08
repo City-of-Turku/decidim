@@ -10,16 +10,16 @@ end
 %>
 
 <div class="mini-footer">
-  <div class="row">
-    <div class="medium-7 large-8 column">
-      <a rel="license noopener" class="cc-badge"
+  <div class="row container flex flex-col gap-4 items-center justify-between sm:flex-row sm:gap-0">
+    <div class="column flex flex-col gap-2 items-center sm:flex-row">
+      <a rel="license noopener" class="cc-badge flex"
          href="http://creativecommons.org/licenses/by-sa/4.0/"
          target="_blank">
         <%= image_pack_tag("media/images/cc-badge.png", alt: "Creative Commons License" ) %>
       </a>
       <%= t("layouts.decidim.footer.made_with_open_source").html_safe %>
     </div>
-    <div class="medium-3 large-2 column">
+    <div class="column inline">
       <div class="decidim-logo">
         <a href="<%= feedback_link %>" target="_blank" rel="decidim noopener"><%= t("layouts.decidim.footer.feedback_link") %></a>
       </div>

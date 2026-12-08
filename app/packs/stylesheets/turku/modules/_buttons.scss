@@ -29,3 +29,16 @@ a.button{
 .turku-vote-item{
   @apply rounded-sm;
 }
+
+.button.is-hover,
+.button.is-focus,
+.button:not([disabled]):not([class*=button__text]):not(label):hover,
+.button:not([disabled]):not([class*=button__text]):not(label):focus {
+  &.button__secondary {
+    @apply text-white bg-secondary border-secondary brightness-90;
+
+    svg {
+      @apply fill-white;
+    }
+  }
+}

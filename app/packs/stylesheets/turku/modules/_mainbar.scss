@@ -1,0 +1,51 @@
+#main-bar {
+  .main-bar {
+    &__logo {
+      @apply w-[113px] h-[45px];
+    }
+
+    #mobile-buttons {
+      .main-bar__links {
+        &-desktop__item {
+          .mobile-account-label {
+            @apply text-primary;
+          }
+        }
+      }
+    }
+
+    .main-bar__links {
+      &-desktop {
+        .simple-locales-container {
+          a {
+            @apply text-[#006bb6];
+
+            &:hover {
+              @apply text-[#017151];
+            }
+          }
+        }
+
+        .main-bar__links-desktop__item {
+          &:hover {
+            svg {
+              @apply fill-[#017151];
+            }
+
+            span {
+              @apply text-[#017151];
+            }
+          }
+
+          svg {
+            @apply fill-[#006bb6];
+          }
+
+          span {
+            @apply text-[#006bb6];
+          }
+        }
+      }
+    }
+  }
+}

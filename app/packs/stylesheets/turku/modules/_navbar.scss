@@ -1,218 +1,35 @@
-$navbar-bg: $turku-dark-grey;
-$navbar-bg-active: $turku-rubine-red;
-$navbar-bg-hover: $secondary;
-$navbar-color: $white;
-$navbar-color-hover: $white;
-$topbar-link-color: $anchor-color;
-$topbar-link-color-hover: $anchor-color-hover;
-$navbar-active-color: $white;
-$navbar-active-bg: $navbar-bg-hover;
-$navbar-active-shadow-small: inset 4px 0 0 0 var(--primary);
-$navbar-active-shadow-medium: inset 0 4px 0 0 var(--primary);
-$light-gray: #eee;
-$dark-medium-gray: #3d393c;
+#menu-bar {
+  @apply bg-[--primary] border-none text-white lg:flex;
 
-.navbar{
-  background: $navbar-bg;
-  color: $white;
-}
+  .menu__bar-container {
+    @apply container justify-start;
 
-.logo-wrapper{
-  img{
-    @apply w-[113px];
-  }
-}
+    .menu__bar-element {
+      @apply h-full -outline-offset-1 focus:outline-[#e40c69] focus-visible:outline-[#e40c69];
 
-.main-nav__link{
-  a{
-    @apply no-underline font-semibold;
+      &--link {
+        @apply text-white shadow-none my-0 h-full -outline-offset-1 focus:outline-[#e40c69] focus-visible:outline-[#e40c69];
 
-    color: $navbar-color;
+        &:hover {
+          @apply bg-[#01835e];
 
-    &.hover,
-    &:hover,
-    &.focus,
-    &:focus{
-      color: $navbar-color-hover;
-      background: $navbar-bg-hover;
-    }
-  }
+          span {
+            @apply underline;
+          }
+        }
+      }
 
-  &.main-nav__link--active{
-    a{
-      @apply shadow-none;
-
-      background: $navbar-bg-active;
-
-      &.hover,
-      &:hover,
-      &.focus,
-      &:focus{
-        background: $navbar-bg-hover;
+      .menu-element {
+        @apply h-full -outline-offset-1 focus:outline-[#e40c69] focus-visible:outline-[#e40c69];
       }
     }
   }
 }
 
-.topbar__user__login{
-  @apply text-right leading-[1.2];
+.active-link {
+  @apply text-white bg-secondary;
 
-  a{
-    color: $topbar-link-color;
-
-    &:hover{
-      @apply underline;
-    }
-
-    &:hover,
-    &:focus{
-      color: $topbar-link-color-hover;
-    }
-  }
-
-  a:first-of-type::before{
+  &::after {
     @apply hidden;
-  }
-}
-
-.topbar > .topbar__user__logged{
-  @apply block;
-}
-
-.topbar__search{
-  @apply relative;
-
-  input{
-    color: $input-color;
-    border: $input-border;
-    background: $input-background;
-    border-radius: $input-radius 0 0 $input-radius;
-
-    &:focus{
-      @apply shadow-none;
-
-      color: $input-color;
-      background: $input-background-focus;
-    }
-
-    @media (min-width: 640px){
-      background: $input-background;
-    }
-  }
-
-  &:not(:focus-within){
-    button{
-      background-color: $navbar-active-bg;
-      color: $white;
-
-      @media (min-width: 640px){
-        background: var(--primary);
-      }
-    }
-  }
-
-  &:focus-within{
-    input{
-      background-color: $light-gray;
-      color: $body-font-color;
-      border: $input-border;
-
-      &::placeholder{
-        color: $dark-medium-gray;
-      }
-    }
-  }
-}
-
-.topbar__dropmenu .is-dropdown-submenu{
-  li a{
-    &:hover,
-    &:focus{
-      color: $topbar-link-color-hover;
-    }
-  }
-}
-
-.topbar__dropmenu{
-  > ul > li > a{
-    color: $topbar-link-color;
-
-    &:hover{
-      @apply underline;
-    }
-
-    &:hover,
-    &:focus{
-      color: $topbar-link-color-hover;
-    }
-
-    &::after{
-      border-top-color: $topbar-link-color !important;
-    }
-  }
-
-  &.language-choose{
-    > ul > li > a{
-      color: $white;
-
-      @media (min-width: 640px){
-        color: $topbar-link-color;
-      }
-
-      &::after{
-        border-top-color: $white !important;
-
-        @media (min-width: 640px){
-          border-top-color: $topbar-link-color !important;
-        }
-      }
-
-      &:hover,
-      &:focus{
-        color: $white;
-
-        @media (min-width: 640px){
-          color: $topbar-link-color-hover;
-        }
-      }
-    }
-  }
-}
-
-.topbar__admin__link a{
-  @apply no-underline;
-
-  color: $topbar-link-color;
-
-  &:hover,
-  &:focus{
-    @apply underline;
-
-    color: $topbar-link-color-hover;
-  }
-}
-
-a.topbar__notifications,
-a.topbar__conversations{
-  @apply no-underline;
-
-  &:hover,
-  &:focus{
-    .icon{
-      fill: $topbar-link-color-hover;
-    }
-  }
-
-  .icon{
-    fill: $topbar-link-color;
-  }
-}
-
-/* Main nav */
-.main-nav ul{
-  @media (min-width: 640px){
-    > li{
-      @apply flex-initial mr-8;
-    }
   }
 }

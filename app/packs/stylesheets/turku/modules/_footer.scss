@@ -17,13 +17,15 @@ $footer-color: $white;
   }
 }
 
-.main-footer,
-.mini-footer{
-  background-color: $footer-bg;
+footer {
+  .main-footer,
+  .mini-footer{
+    background-color: $footer-bg;
+  }
 }
 
 .main-footer__logo{
-  @apply max-w-[250px]
+  @apply w-[250px] h-[100px];
 }
 
 .main__footer__nav{
