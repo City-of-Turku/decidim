@@ -219,8 +219,12 @@ fi:
           twitter: Kirjaudu sisään Twitter-tunnuksella
         sign_in_with_omniauth: Kirjaudu tilillesi sosiaalisen median tunnuksilla (äänestys ei ole mahdollista)
       omniauth:
+        facebook:
+          sign_in_button: Tunnistaudu Facebook-tunnuksella
         tunnistamo:
           sign_in_button: Tunnistaudu Tunnistamo-tunnuksella
+        twitter:
+          sign_in_button: Tunnistaudu X-tunnuksella
   layouts:
     decidim:
       data_consent:

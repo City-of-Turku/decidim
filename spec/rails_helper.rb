@@ -17,26 +17,6 @@ Decidim::Dev.dummy_app_path = File.expand_path(File.join(__dir__, ".."))
 
 require "decidim/dev/test/base_spec_helper"
 
-# This re-registration is made because of problems with chromedriver v120.
-# Selenium methods are undefined without this change.
-# See: https://github.com/decidim/decidim/pull/12160
-Capybara.register_driver :headless_chrome do |app|
-  options = ::Selenium::WebDriver::Chrome::Options.new
-  options.args << "--headless=new"
-  options.args << "--no-sandbox"
-  options.args << if ENV["BIG_SCREEN_SIZE"].present?
-                    "--window-size=1920,3000"
-                  else
-                    "--window-size=1920,1080"
-                  end
-  options.args << "--ignore-certificate-errors" if ENV["TEST_SSL"]
-  Capybara::Selenium::Driver.new(
-    app,
-    browser: :chrome,
-    capabilities: [options]
-  )
-end
-
 # Requires supporting ruby files with custom matchers and macros, etc, in
 # spec/support/ and its subdirectories. Files matching `spec/**/*_spec.rb` are
 # run as spec files by default. This means that files in spec/support that end
@@ -105,7 +85,7 @@ RSpec.configure do |config|
         # :email_included_in_password?,
         :domain_included_in_password?,
         :password_too_common?,
-        :blacklisted?
+        :denied?
       ].freeze
     )
   end

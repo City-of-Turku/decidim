@@ -9,6 +9,8 @@ module Turku
       include_context "with a graphql class type"
       let(:type_class) { Decidim::Api::QueryType }
 
+      let(:participatory_space) { create(:participatory_process, organization: current_organization) }
+      let(:component) { create(:dummy_component, participatory_space:) }
       let(:current_organization) { create(:organization) }
       let(:current_user) { create(:user, :confirmed, :admin, organization: current_organization) }
       let(:user) { create(:user, :confirmed, organization: current_organization) }
@@ -19,13 +21,14 @@ module Turku
           user_type: user.class.polymorphic_name,
           action: action,
           resource: resource,
+          participatory_space: participatory_space,
           visibility: visibility,
           created_at: 1.minute.ago,
           extra: extra
         )
       end
       let(:action) { "publish" }
-      let(:resource) { create(:dummy_resource) }
+      let(:resource) { create(:dummy_resource, component:) }
       let(:visibility) { "public-only" }
       let(:extra) { { "foo" => "bar" } }
 

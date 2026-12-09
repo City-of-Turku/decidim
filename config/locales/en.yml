@@ -219,8 +219,12 @@ en:
           twitter: Sign in with Twitter
         sign_in_with_omniauth: Sign in with your social media account (not possible to vote)
       omniauth:
+        facebook:
+          sign_in_button: Sign in with Facebook
         tunnistamo:
           sign_in_button: Sign in with Tunnistamo
+        twitter:
+          sign_in_button: Sign in with X
   layouts:
     decidim:
       data_consent:

@@ -45,7 +45,8 @@ describe "Tunnistamo login", type: :system do
   end
 
   def tunnistamo_login
-    click_link "Sign In"
+    click_link "Log in"
+    click_on "Sign in with Tunnistamo"
     click_button "I agree with these terms"
   end
 end
