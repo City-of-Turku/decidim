@@ -1,0 +1,67 @@
+<% add_decidim_page_title(t("decidim.pages.index.title")) %>
+<%
+edit_link(
+  decidim_admin.static_pages_path,
+  :read,
+  :static_page
+)
+%>
+
+<%= render layout:"layouts/decidim/shared/layout_center", locals: { columns: 12 } do %>
+
+  <div class="text-start py-10">
+    <h1 class="title-decorator inline-block text-left mb-12">
+      <%= t "decidim.pages.index.title" %>
+    </h1>
+    <p class="text-lg text-gray-2">
+      <%= t("decidim.pages.index.subheading", name: current_organization.name) %>
+    </p>
+  </div>
+
+  <div class="space-y-16">
+    <% if @topics.any? %>
+      <div class="space-y-6">
+        <h2 class="h2 decorator"><%= t("decidim.pages.title.pages") %></h2>
+
+        <div class="grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+          <% @topics.each do |topic| %>
+            <% topic.pages.each do |page| %>
+              <div class="page-card">
+                <div class="page-card__content">
+                  <h3 class="h4"><%= link_to translated_attribute(page.title), page_path(page), class: "text-[#006bb6]" %></h2>
+                  <%== strip_tags html_truncate(translated_attribute(page.content), length: 140, separator: "...") %>
+                </div>
+
+                <div class="page-card__footer">
+                  <%= link_to t("read_more", scope: "decidim.pages.index"), page_path(page), class:"button button__md md:button__lg button__secondary" %>
+                </div>
+              </div>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <% if @orphan_pages.any? %>
+      <div class="space-y-6">
+        <h2 class="h2 decorator"><%= t("decidim.pages.index.standalone_pages") %></h2>
+
+        <div class="grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+          <% @orphan_pages.each do |page| %>
+            <div class="page-card">
+              <div class="page-card__content">
+                <h3 class="h4"><%= link_to translated_attribute(page.title), page_path(page), class: "text-[#006bb6]" %></h2>
+                <p><%== strip_tags html_truncate(translated_attribute(page.content), length: 140, separator: "...") %></p>
+              </div>
+
+              <div class="page-card__footer">
+                <%= link_to t("read_more", scope: "decidim.pages.index"), page_path(page), class: "button button__md md:button__lg button__secondary" %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+<% end %>

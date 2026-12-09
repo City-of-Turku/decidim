@@ -147,9 +147,13 @@ sv:
       accepted_proposals:
         description: Antal möjlig förslag av användarna
     pages:
+      index:
+        read_more: Läs mer
       home:
         statistics:
           proposals_accepted: Möjliga förslag
+      title:
+        pages: Sidor
     participatory_processes:
       show:
         scope: Område

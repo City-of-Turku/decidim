@@ -147,9 +147,13 @@ fi:
       accepted_proposals:
         description: Mahdollisten ehdotusten määrä
     pages:
+      index:
+        read_more: Lue lisää
       home:
         statistics:
           proposals_accepted: Mahdollisia ehdotuksia
+      title:
+        pages: Sivut
     participatory_processes:
       show:
         scope: Suuralue

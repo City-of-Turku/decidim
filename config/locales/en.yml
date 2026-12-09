@@ -147,9 +147,13 @@ en:
       accepted_proposals:
         description: Number of possible proposals
     pages:
+      index:
+        read_more: Read more
       home:
         statistics:
           proposals_accepted: Possible proposals
+      title:
+        pages: Pages
     participatory_processes:
       show:
         scope: Ward

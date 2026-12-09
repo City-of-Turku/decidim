@@ -1,19 +1,23 @@
-.button{
-  box-shadow: $button-shadow;
-  font-weight: $button-font-weight;
+body {
+  .button{
+    @apply rounded;
 
-  &.active,
-  &:active{
-    top: $button-vertical-push-active;
-    box-shadow: $button-shadow-active;
-  }
+    box-shadow: $button-shadow;
+    font-weight: $button-font-weight;
 
-  &.clear.secondary{
-    color: $anchor-color;
+    &.active,
+    &:active{
+      top: $button-vertical-push-active;
+      box-shadow: $button-shadow-active;
+    }
 
-    &:hover,
-    &:focus{
-      color: darken($anchor-color, 10%);
+    &.clear.secondary{
+      color: $anchor-color;
+
+      &:hover,
+      &:focus{
+        color: darken($anchor-color, 10%);
+      }
     }
   }
 }

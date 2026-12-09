@@ -136,3 +136,15 @@ a.card{
     @apply break-words;
   }
 }
+
+.page-card {
+  @apply min-h-60 flex flex-col border-gray-3 border-t pt-4;
+
+  &__footer {
+    @apply bg-gray-5 flex justify-end items-center mt-auto h-20 px-4 rounded border-gray-3 border-t;
+  }
+
+  &__content {
+    @apply px-4;
+  }
+}
