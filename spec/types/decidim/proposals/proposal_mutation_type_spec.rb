@@ -81,7 +81,7 @@ module Decidim
                 answer(
                   input: {
                     attributes: {
-                      state: "mahdollinen"
+                      state: "accepted"
                       cost: #{cost}
                       costReport: {
                         en: \"#{cost_report[:en]}\",
@@ -120,7 +120,7 @@ module Decidim
           end
 
           it "changes proposal's cost" do
-            expect(response["answer"]).to include("state" => "mahdollinen")
+            expect(response["answer"]).to include("state" => "accepted")
             expect(response["answer"]).to include("id" => model.id.to_s)
             proposal = Decidim::Proposals::Proposal.find(model.id)
             expect(proposal.cost).to eq(cost)

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
-# This migration comes from decidim_budgets (originally 20200714103519)
 
+# This migration comes from decidim_budgets (originally 20200714103519)
+# This file has been modified by `decidim upgrade:migrations` task on 2026-12-10 07:57:00 UTC
 class MoveBudgetsToOwnModel < ActiveRecord::Migration[5.2]
   class Component < ApplicationRecord
     self.table_name = :decidim_components
@@ -52,11 +53,15 @@ class MoveBudgetsToOwnModel < ActiveRecord::Migration[5.2]
   end
 
   def create_budget_resource_from(component)
-    component_total_budget = (component["settings"]["global"]["total_budget"] if component["settings"].dig("global", "total_budget"))
+    component_total_budget = if component["settings"].dig("global", "total_budget")
+                               component["settings"]["global"]["total_budget"]
+                             else
+                               100_000_000
+                             end
 
     Budget.create!(
       decidim_component_id: component.id,
-      total_budget: component_total_budget || 100000000,
+      total_budget: component_total_budget,
       title: component.name
     )
   end
