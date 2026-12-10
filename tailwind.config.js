@@ -15,10 +15,10 @@ const withOpacity =
       : `rgb(var(${variable}) / ${opacityValue})`;
 
 module.exports = {
-  // This content is generated automatically by decidim:webpacker:install task, it
+  // This content is generated automatically by decidim:shakapacker:install task, it
   // should not be updated manually.
   // The array must contain all the decidim modules active in the application
-  content: ['/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-core-0.30.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-comments-0.30.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-accountability-0.30.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-admin-0.30.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-api-0.30.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-assemblies-0.30.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-blogs-0.30.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-budgets-0.30.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-debates-0.30.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-forms-0.30.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-generators-0.30.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-meetings-0.30.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-pages-0.30.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-participatory_processes-0.30.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-proposals-0.30.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-sortitions-0.30.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-surveys-0.30.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-system-0.30.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-verifications-0.30.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/bundler/gems/decidim-module-antivirus-d6dc54da9e26','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/bundler/gems/decidim-module-apiext-5d75b6f15285','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/bundler/gems/decidim-module-apifiles-c8a71f35ff4d','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-dev-0.30.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/bundler/gems/decidim-module-nav-6bd3e43ecc43','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/bundler/gems/decidim-module-privacy-57e8de4c3e32','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/bundler/gems/decidim-module-simple_ui-7490ca183c58','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/bundler/gems/decidim-module-term_customizer-b2c661342658','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/bundler/gems/decidim-module-tunnistamo-3cbd8146d2d8','.'].flatMap(directory => [
+  content: ['/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-core-0.31.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-comments-0.31.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-accountability-0.31.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-admin-0.31.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-api-0.31.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-assemblies-0.31.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-blogs-0.31.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-budgets-0.31.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-debates-0.31.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-forms-0.31.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-generators-0.31.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-meetings-0.31.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-pages-0.31.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-participatory_processes-0.31.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-proposals-0.31.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-sortitions-0.31.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-surveys-0.31.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-system-0.31.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-verifications-0.31.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/bundler/gems/decidim-module-antivirus-7989deb4f260','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/bundler/gems/decidim-module-apiext-c6ab94a5803e','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/bundler/gems/decidim-module-apifiles-e9a6c16bc453','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/gems/decidim-dev-0.31.9','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/bundler/gems/decidim-module-group_users-fa3ad2d9788c','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/bundler/gems/decidim-module-nav-7f888ae1ee43','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/bundler/gems/decidim-module-privacy-a4d750ed690b','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/bundler/gems/decidim-module-simple_ui-79a15be782ae','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/bundler/gems/decidim-module-term_customizer-5e4e89c1a38a','/home/jaapro/.rbenv/versions/3.3.4/lib/ruby/gems/3.3.0/bundler/gems/decidim-module-tunnistamo-98bc8a06d291','.'].flatMap(directory => [
     `${directory}/app/views/**/*.html.erb`,
     `${directory}/app/cells/**/*.{rb,erb}`,
     `${directory}/app/helpers/**/*.rb`,
@@ -33,7 +33,7 @@ module.exports = {
       current,
       transparent,
       white,
-      neutral, 
+      neutral,
       primary: withOpacity("--primary-rgb"),
       secondary: withOpacity("--secondary-rgb"),
       tertiary: withOpacity("--tertiary-rgb"),
@@ -46,7 +46,8 @@ module.exports = {
         2: "#3E4C5C",
         3: "#E1E5EF",
         4: "#242424",
-        5: "#F6F8FA"
+        5: "#F6F8FA",
+        6: "#D3D5D9"
       },
       background: {
         DEFAULT: "#F3F4F7",
