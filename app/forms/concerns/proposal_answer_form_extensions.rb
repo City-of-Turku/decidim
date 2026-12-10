@@ -10,7 +10,7 @@ module ProposalAnswerFormExtensions
     [:cost, :cost_report, :execution_period].each do |field|
       _validators.reject! { |key, _| key == field }
       _validate_callbacks.each do |callback|
-        _validate_callbacks.delete(callback) if callback.raw_filter.attributes == [field]
+        _validate_callbacks.delete(callback) if callback.filter.attributes == [field]
       end
     end
   end

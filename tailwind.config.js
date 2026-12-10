@@ -18,7 +18,7 @@ module.exports = {
   // This content is generated automatically by decidim:webpacker:install task, it
   // should not be updated manually.
   // The array must contain all the decidim modules active in the application
-  content: ['/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/gems/decidim-core-0.28.6','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/gems/decidim-comments-0.28.6','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/gems/decidim-accountability-0.28.6','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/gems/decidim-admin-0.28.6','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/gems/decidim-api-0.28.6','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/gems/decidim-assemblies-0.28.6','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/gems/decidim-blogs-0.28.6','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/gems/decidim-budgets-0.28.6','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/gems/decidim-debates-0.28.6','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/gems/decidim-forms-0.28.6','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/gems/decidim-generators-0.28.6','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/gems/decidim-meetings-0.28.6','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/gems/decidim-pages-0.28.6','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/gems/decidim-participatory_processes-0.28.6','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/gems/decidim-proposals-0.28.6','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/gems/decidim-sortitions-0.28.6','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/gems/decidim-surveys-0.28.6','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/gems/decidim-system-0.28.6','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/gems/decidim-verifications-0.28.6','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/bundler/gems/decidim-module-antivirus-cc5cafde5f7f','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/bundler/gems/decidim-module-apiext-8b80020ca112','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/bundler/gems/decidim-module-apifiles-8a1efbad25f2','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/gems/decidim-dev-0.28.6','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/bundler/gems/decidim-module-nav-331c305eee13','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/bundler/gems/decidim-module-privacy-5e3529ef2d47','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/bundler/gems/decidim-module-simple_ui-02333bcbb3e9','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/bundler/gems/decidim-module-term_customizer-59d103e82890','/home/jaapro/.rbenv/versions/3.1.1/lib/ruby/gems/3.1.0/bundler/gems/decidim-module-tunnistamo-9de4b5336d61','.'].flatMap(directory => [
+  content: ['/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/gems/decidim-core-0.29.1','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/gems/decidim-comments-0.29.1','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/gems/decidim-accountability-0.29.1','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/gems/decidim-admin-0.29.1','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/gems/decidim-api-0.29.1','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/gems/decidim-assemblies-0.29.1','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/gems/decidim-blogs-0.29.1','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/gems/decidim-budgets-0.29.1','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/gems/decidim-debates-0.29.1','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/gems/decidim-forms-0.29.1','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/gems/decidim-generators-0.29.1','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/gems/decidim-meetings-0.29.1','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/gems/decidim-pages-0.29.1','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/gems/decidim-participatory_processes-0.29.1','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/gems/decidim-proposals-0.29.1','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/gems/decidim-sortitions-0.29.1','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/gems/decidim-surveys-0.29.1','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/gems/decidim-system-0.29.1','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/gems/decidim-verifications-0.29.1','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/bundler/gems/decidim-module-antivirus-c9526e43bda8','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/bundler/gems/decidim-module-apiext-68a258a4a2d8','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/bundler/gems/decidim-module-apifiles-e6a105992ca9','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/gems/decidim-dev-0.29.1','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/bundler/gems/decidim-module-nav-ec262dc34364','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/bundler/gems/decidim-module-privacy-75a2820b6449','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/bundler/gems/decidim-module-simple_ui-3e778807e18d','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/bundler/gems/decidim-module-term_customizer-a0ad92fe1cb4','/home/jaapro/.rbenv/versions/3.2.6/lib/ruby/gems/3.2.0/bundler/gems/decidim-module-tunnistamo-862e21791a83','.'].flatMap(directory => [
     `${directory}/app/views/**/*.html.erb`,
     `${directory}/app/cells/**/*.{rb,erb}`,
     `${directory}/app/helpers/**/*.rb`,
@@ -36,9 +36,9 @@ module.exports = {
       primary: withOpacity("--primary-rgb"),
       secondary: withOpacity("--secondary-rgb"),
       tertiary: withOpacity("--tertiary-rgb"),
-      success: withOpacity("--success-rgb"),
-      alert: withOpacity("--alert-rgb"),
-      warning: withOpacity("--warning-rgb"),
+      success: "#28A745",
+      alert: "#ED1C24",
+      warning: "#FFB703",
       black: "#020203",
       gray: {
         DEFAULT: "#6B7280CC", // 80% opacity
@@ -74,6 +74,11 @@ module.exports = {
       "3xl": ["32px", "40px"],
       "4xl": ["36px", "45px"],
       "5xl": ["48px", "60px"]
+    },
+    extend: {
+      transitionProperty: {
+        'top': 'top',
+      }
     }
   },
   plugins: [require("@tailwindcss/typography")]

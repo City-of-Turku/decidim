@@ -9,8 +9,12 @@ module Decidim
       include_context "with a graphql class type"
 
       let(:current_user) { create(:user, :confirmed, organization: current_organization) }
-      let(:model) { create(:proposal) }
-      let(:state) { %w(accepted evaluating rejected).sample }
+      let!(:model) { create(:proposal) }
+      let(:accepted_state) { create(:proposal_state, :accepted, component: model.component) }
+      let(:evaluating_state) { create(:proposal_state, :evaluating, component: model.component) }
+      let(:rejected_state) { create(:proposal_state, :rejected, component: model.component) }
+      let(:state) { accepted_state.token }
+
       let(:answer_en) { ::Faker::Lorem.paragraph }
       let(:answer_fi) { ::Faker::Lorem.paragraph }
       let(:answer_sv) { ::Faker::Lorem.paragraph }
@@ -77,7 +81,7 @@ module Decidim
                 answer(
                   input: {
                     attributes: {
-                      state: "accepted"
+                      state: "mahdollinen"
                       cost: #{cost}
                       costReport: {
                         en: \"#{cost_report[:en]}\",
@@ -116,7 +120,7 @@ module Decidim
           end
 
           it "changes proposal's cost" do
-            expect(response["answer"]).to include("state" => "accepted")
+            expect(response["answer"]).to include("state" => "mahdollinen")
             expect(response["answer"]).to include("id" => model.id.to_s)
             proposal = Decidim::Proposals::Proposal.find(model.id)
             expect(proposal.cost).to eq(cost)
