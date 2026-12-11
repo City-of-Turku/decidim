@@ -1,8 +1,6 @@
-<div class="content"><h1>
-<a id="budgetsmutation" class="anchor" href="#budgetsmutation" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>BudgetsMutation</h1>
+<div class="content"><h1>BudgetsMutation</h1>
 <p>Budgets of a component.</p>
-<h2>
-<a id="fields" class="anchor" href="#fields" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Fields</h2>
+<h2>Fields</h2>
 <div class="field-entry ">
   <span id="budget" class="field-name anchored">budget (<code><a href="/api/docs/object/budgetmutation">BudgetMutation</a></code>)</span>
   <div class="description-wrapper">
@@ -32,25 +30,25 @@
 <div class="field-entry ">
   <span id="createbudget" class="field-name anchored">createBudget (<code><a href="/api/docs/object/budget">Budget!</a></code>)</span>
   <div class="description-wrapper">
-   <p>create budget for the currnt budgets component
+   <p>create budget for the currnt budgets component<br />
 A typical mutation would be like:</p>
-<pre><code>mutation{
-  component(id: 123) {
-  ... on BudgetsMutation {
-    createBudget(
-      attributes:{
-        title: {fi: 'Your title'},
-        description: {fi: 'Your description' },
-        wight: 10
-        total_budget: 12345
-      }
-    ){
-      id
-    }
-  }
-  }
-}
-</code></pre>
+<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">mutation{
+</span><span style="color:#c0c5ce;">  component(id: 123) {
+</span><span style="color:#c0c5ce;">    ... on BudgetsMutation {
+</span><span style="color:#c0c5ce;">      createBudget(
+</span><span style="color:#c0c5ce;">        attributes:{
+</span><span style="color:#c0c5ce;">          title: {fi: &#39;Your title&#39;},
+</span><span style="color:#c0c5ce;">          description: {fi: &#39;Your description&#39; },
+</span><span style="color:#c0c5ce;">          wight: 10
+</span><span style="color:#c0c5ce;">          total_budget: 12345
+</span><span style="color:#c0c5ce;">        }
+</span><span style="color:#c0c5ce;">      ){
+</span><span style="color:#c0c5ce;">        id
+</span><span style="color:#c0c5ce;">      }
+</span><span style="color:#c0c5ce;">    }
+</span><span style="color:#c0c5ce;">  }
+</span><span style="color:#c0c5ce;">}
+</span></code></pre>
      <table class="arguments">
   <thead>
   <tr>
@@ -78,21 +76,21 @@ A typical mutation would be like:</p>
   <div class="description-wrapper">
    <p>Edit budget.</p>
 <p>A typical mutation would be like:</p>
-<pre><code>mutation{
-  component(id: 123) {
-  ... on BudgetsMutation {
-      editBudget(
-        attributes: {
-          title: {en: 'Dummy title'}
-        },
-        id: 234
-      ){
-        id
-      }
-  }
-  }
-}
-</code></pre>
+<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">mutation{
+</span><span style="color:#c0c5ce;">  component(id: 123) {
+</span><span style="color:#c0c5ce;">    ... on BudgetsMutation {
+</span><span style="color:#c0c5ce;">        editBudget(
+</span><span style="color:#c0c5ce;">          attributes: {
+</span><span style="color:#c0c5ce;">            title: {en: &#39;Dummy title&#39;}
+</span><span style="color:#c0c5ce;">          },
+</span><span style="color:#c0c5ce;">          id: 234
+</span><span style="color:#c0c5ce;">        ){
+</span><span style="color:#c0c5ce;">          id
+</span><span style="color:#c0c5ce;">        }
+</span><span style="color:#c0c5ce;">    }
+</span><span style="color:#c0c5ce;">  }
+</span><span style="color:#c0c5ce;">}
+</span></code></pre>
      <table class="arguments">
   <thead>
   <tr>
@@ -129,16 +127,16 @@ A typical mutation would be like:</p>
   <div class="description-wrapper">
    <p>Delete budget</p>
 <p>A typical mutation would be like:</p>
-<pre><code>mutation{
-  component(id: 123) {
-  ... on BudgetsMutation {
-    softDeleteBudget(id: 234){
-      id
-    }
-  }
-  }
-}
-</code></pre>
+<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">mutation{
+</span><span style="color:#c0c5ce;">  component(id: 123) {
+</span><span style="color:#c0c5ce;">    ... on BudgetsMutation {
+</span><span style="color:#c0c5ce;">      softDeleteBudget(id: 234){
+</span><span style="color:#c0c5ce;">        id
+</span><span style="color:#c0c5ce;">      }
+</span><span style="color:#c0c5ce;">    }
+</span><span style="color:#c0c5ce;">  }
+</span><span style="color:#c0c5ce;">}
+</span></code></pre>
      <table class="arguments">
   <thead>
   <tr>
@@ -162,7 +160,9 @@ A typical mutation would be like:</p>
   </div>
 </div></div>
 <div id="sidebar"><div id="search">
-  <img src="/api/docs/assets/images/search.svg">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14" />
+  </svg>
   <input autocomplete="off" placeholder="Search" />
 </div>
 <ul class="categories">
@@ -237,6 +237,20 @@ A typical mutation would be like:</p>
       
       
       <li>
+        <a href="/api/docs/query/moderatedusers/" class="sidebar-link">
+          moderatedUsers
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/api/docs/query/moderations/" class="sidebar-link">
+          moderations
+        </a>
+      </li>
+      
+      
+      <li>
         <a href="/api/docs/query/organization/" class="sidebar-link">
           organization
         </a>
@@ -272,20 +286,6 @@ A typical mutation would be like:</p>
       
       
       <li>
-        <a href="/api/docs/query/participatoryprocesstype/" class="sidebar-link">
-          participatoryProcessType
-        </a>
-      </li>
-      
-      
-      <li>
-        <a href="/api/docs/query/participatoryprocesstypes/" class="sidebar-link">
-          participatoryProcessTypes
-        </a>
-      </li>
-      
-      
-      <li>
         <a href="/api/docs/query/participatoryprocesses/" class="sidebar-link">
           participatoryProcesses
         </a>
@@ -295,6 +295,20 @@ A typical mutation would be like:</p>
       <li>
         <a href="/api/docs/query/session/" class="sidebar-link">
           session
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/api/docs/query/staticpagetopics/" class="sidebar-link">
+          staticPageTopics
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/api/docs/query/staticpages/" class="sidebar-link">
+          staticPages
         </a>
       </li>
       
@@ -400,6 +414,13 @@ A typical mutation would be like:</p>
       <li>
         <a href="/api/docs/object/attachmentcollection/" class="sidebar-link">
           AttachmentCollection
+        </a>
+      </li>
+      
+        
+      <li>
+        <a href="/api/docs/object/badgescore/" class="sidebar-link">
+          BadgeScore
         </a>
       </li>
       
@@ -524,8 +545,22 @@ A typical mutation would be like:</p>
       
         
       <li>
+        <a href="/api/docs/object/debatemutation/" class="sidebar-link">
+          DebateMutation
+        </a>
+      </li>
+      
+        
+      <li>
         <a href="/api/docs/object/debates/" class="sidebar-link">
           Debates
+        </a>
+      </li>
+      
+        
+      <li>
+        <a href="/api/docs/object/debatesmutation/" class="sidebar-link">
+          DebatesMutation
         </a>
       </li>
       
@@ -594,6 +629,13 @@ A typical mutation would be like:</p>
       
         
       <li>
+        <a href="/api/docs/object/meetingmutation/" class="sidebar-link">
+          MeetingMutation
+        </a>
+      </li>
+      
+        
+      <li>
         <a href="/api/docs/object/meetingservice/" class="sidebar-link">
           MeetingService
         </a>
@@ -608,8 +650,22 @@ A typical mutation would be like:</p>
       
         
       <li>
+        <a href="/api/docs/object/meetingsmutation/" class="sidebar-link">
+          MeetingsMutation
+        </a>
+      </li>
+      
+        
+      <li>
         <a href="/api/docs/object/milestone/" class="sidebar-link">
           Milestone
+        </a>
+      </li>
+      
+        
+      <li>
+        <a href="/api/docs/object/moderation/" class="sidebar-link">
+          Moderation
         </a>
       </li>
       
@@ -680,13 +736,6 @@ A typical mutation would be like:</p>
       <li>
         <a href="/api/docs/object/participatoryprocessstep/" class="sidebar-link">
           ParticipatoryProcessStep
-        </a>
-      </li>
-      
-        
-      <li>
-        <a href="/api/docs/object/participatoryprocesstype/" class="sidebar-link">
-          ParticipatoryProcessType
         </a>
       </li>
       
@@ -825,6 +874,20 @@ A typical mutation would be like:</p>
       
         
       <li>
+        <a href="/api/docs/object/reportable/" class="sidebar-link">
+          Reportable
+        </a>
+      </li>
+      
+        
+      <li>
+        <a href="/api/docs/object/reportableuser/" class="sidebar-link">
+          ReportableUser
+        </a>
+      </li>
+      
+        
+      <li>
         <a href="/api/docs/object/responseoption/" class="sidebar-link">
           ResponseOption
         </a>
@@ -867,29 +930,15 @@ A typical mutation would be like:</p>
       
         
       <li>
-        <a href="/api/docs/object/sortition/" class="sidebar-link">
-          Sortition
+        <a href="/api/docs/object/staticpage/" class="sidebar-link">
+          StaticPage
         </a>
       </li>
       
         
       <li>
-        <a href="/api/docs/object/sortitionconnection/" class="sidebar-link">
-          SortitionConnection
-        </a>
-      </li>
-      
-        
-      <li>
-        <a href="/api/docs/object/sortitionedge/" class="sidebar-link">
-          SortitionEdge
-        </a>
-      </li>
-      
-        
-      <li>
-        <a href="/api/docs/object/sortitions/" class="sidebar-link">
-          Sortitions
+        <a href="/api/docs/object/staticpagetopic/" class="sidebar-link">
+          StaticPageTopic
         </a>
       </li>
       
@@ -960,6 +1009,13 @@ A typical mutation would be like:</p>
       <li>
         <a href="/api/docs/object/user/" class="sidebar-link">
           User
+        </a>
+      </li>
+      
+        
+      <li>
+        <a href="/api/docs/object/usermoderation/" class="sidebar-link">
+          UserModeration
         </a>
       </li>
       
@@ -1189,6 +1245,41 @@ A typical mutation would be like:</p>
       
       
       <li>
+        <a href="/api/docs/enum/accessmodeenum/" class="sidebar-link">
+          AccessModeEnum
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/api/docs/enum/iframeaccesslevelenum/" class="sidebar-link">
+          IframeAccessLevelEnum
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/api/docs/enum/iframeembedtypeenum/" class="sidebar-link">
+          IframeEmbedTypeEnum
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/api/docs/enum/registrationtypeenum/" class="sidebar-link">
+          RegistrationTypeEnum
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/api/docs/enum/typeofmeetingenum/" class="sidebar-link">
+          TypeOfMeetingEnum
+        </a>
+      </li>
+      
+      
+      <li>
         <a href="/api/docs/enum/__directivelocation/" class="sidebar-link">
           __DirectiveLocation
         </a>
@@ -1245,6 +1336,13 @@ A typical mutation would be like:</p>
       
       
       <li>
+        <a href="/api/docs/input_object/answerproposalattributes/" class="sidebar-link">
+          AnswerProposalAttributes
+        </a>
+      </li>
+      
+      
+      <li>
         <a href="/api/docs/input_object/attachmentattributes/" class="sidebar-link">
           AttachmentAttributes
         </a>
@@ -1273,6 +1371,34 @@ A typical mutation would be like:</p>
       
       
       <li>
+        <a href="/api/docs/input_object/closedebateattributes/" class="sidebar-link">
+          CloseDebateAttributes
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/api/docs/input_object/closedebateinput/" class="sidebar-link">
+          CloseDebateInput
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/api/docs/input_object/closemeetingattributes/" class="sidebar-link">
+          CloseMeetingAttributes
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/api/docs/input_object/closemeetinginput/" class="sidebar-link">
+          CloseMeetingInput
+        </a>
+      </li>
+      
+      
+      <li>
         <a href="/api/docs/input_object/componentfilter/" class="sidebar-link">
           ComponentFilter
         </a>
@@ -1287,8 +1413,43 @@ A typical mutation would be like:</p>
       
       
       <li>
+        <a href="/api/docs/input_object/createdebateinput/" class="sidebar-link">
+          CreateDebateInput
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/api/docs/input_object/createmeetinginput/" class="sidebar-link">
+          CreateMeetingInput
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/api/docs/input_object/createproposalinput/" class="sidebar-link">
+          CreateProposalInput
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/api/docs/input_object/debateattributes/" class="sidebar-link">
+          DebateAttributes
+        </a>
+      </li>
+      
+      
+      <li>
         <a href="/api/docs/input_object/fileattributes/" class="sidebar-link">
           FileAttributes
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/api/docs/input_object/meetingattributes/" class="sidebar-link">
+          MeetingAttributes
         </a>
       </li>
       
@@ -1364,8 +1525,36 @@ A typical mutation would be like:</p>
       
       
       <li>
+        <a href="/api/docs/input_object/unvoteproposalinput/" class="sidebar-link">
+          UnvoteProposalInput
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/api/docs/input_object/updatedebateinput/" class="sidebar-link">
+          UpdateDebateInput
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/api/docs/input_object/updatemeetinginput/" class="sidebar-link">
+          UpdateMeetingInput
+        </a>
+      </li>
+      
+      
+      <li>
         <a href="/api/docs/input_object/updateproposalclassificationsinput/" class="sidebar-link">
           UpdateProposalClassificationsInput
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/api/docs/input_object/updateproposalinput/" class="sidebar-link">
+          UpdateProposalInput
         </a>
       </li>
       
@@ -1380,6 +1569,27 @@ A typical mutation would be like:</p>
       <li>
         <a href="/api/docs/input_object/userentitysort/" class="sidebar-link">
           UserEntitySort
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/api/docs/input_object/voteproposalinput/" class="sidebar-link">
+          VoteProposalInput
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/api/docs/input_object/withdrawmeetinginput/" class="sidebar-link">
+          WithdrawMeetingInput
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/api/docs/input_object/withdrawproposalinput/" class="sidebar-link">
+          WithdrawProposalInput
         </a>
       </li>
       

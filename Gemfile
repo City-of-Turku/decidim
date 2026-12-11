@@ -4,19 +4,19 @@ source "https://rubygems.org"
 
 ruby RUBY_VERSION
 
-DECIDIM_VERSION = "~> 0.31.0"
+DECIDIM_VERSION = "~> 0.32.0"
 
 gem "decidim", DECIDIM_VERSION
 
-gem "decidim-antivirus", github: "mainio/decidim-module-antivirus", branch: "release/0.31-stable"
-gem "decidim-apiext", github: "City-of-Turku/decidim-module-apiext", branch: "release/0.31-stable"
-gem "decidim-apifiles", github: "mainio/decidim-module-apifiles", branch: "release/0.31-stable"
-gem "decidim-group_users", github: "mainio/decidim-module-group_users", branch: "release/0.31-stable"
-gem "decidim-nav", github: "mainio/decidim-module-nav", branch: "release/0.31-stable"
-gem "decidim-privacy", github: "mainio/decidim-module-privacy", branch: "release/0.31-stable"
-gem "decidim-simple_ui", github: "mainio/decidim-module-simple_ui", branch: "release/0.31-stable"
-gem "decidim-term_customizer", github: "mainio/decidim-module-term_customizer", branch: "release/0.31-stable"
-gem "decidim-tunnistamo", github: "mainio/decidim-module-tunnistamo", branch: "release/0.31-stable"
+gem "decidim-antivirus", github: "mainio/decidim-module-antivirus", branch: "main"
+gem "decidim-apiext", github: "City-of-Turku/decidim-module-apiext", branch: "main"
+gem "decidim-apifiles", github: "mainio/decidim-module-apifiles", branch: "main"
+gem "decidim-group_users", github: "mainio/decidim-module-group_users", branch: "main"
+gem "decidim-nav", github: "mainio/decidim-module-nav", branch: "main"
+gem "decidim-privacy", github: "mainio/decidim-module-privacy", branch: "main"
+gem "decidim-simple_ui", github: "mainio/decidim-module-simple_ui", branch: "main"
+gem "decidim-term_customizer", github: "mainio/decidim-module-term_customizer", branch: "main"
+gem "decidim-tunnistamo", github: "mainio/decidim-module-tunnistamo", branch: "main"
 gem "omniauth-tunnistamo", github: "mainio/omniauth-tunnistamo", branch: "main"
 
 gem "bootsnap", "~> 1.4"
