@@ -109,7 +109,7 @@ describe "rake turku:accountability:import_results_from_projects", type: :task d
       end
 
       context "when project has a scope" do
-        let(:scope) { create :scope, organization: organization }
+        let(:scope) { create :scope, organization: }
 
         before do
           project.update(scope: scope)
@@ -120,6 +120,22 @@ describe "rake turku:accountability:import_results_from_projects", type: :task d
 
           expect(Decidim::Accountability::Result.count).to eq(1)
           expect(Decidim::Accountability::Result.first.scope).to eq(scope)
+        end
+      end
+
+      context "when project has taxonomies" do
+        let(:root_taxonomy) { create(:taxonomy, organization:) }
+        let!(:taxonomy) { create(:taxonomy, parent: root_taxonomy, organization:) }
+
+        before do
+          project.update(taxonomies: [taxonomy])
+        end
+
+        it "adds taxonomy to result" do
+          Rake::Task[task].invoke(accountability_component.id, budget_component.id)
+
+          expect(Decidim::Accountability::Result.count).to eq(1)
+          expect(Decidim::Accountability::Result.first.taxonomies).to include(taxonomy)
         end
       end
 

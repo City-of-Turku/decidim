@@ -38,7 +38,7 @@ describe "Tunnistamo login", type: :system do
       before { tunnistamo_login }
 
       it "adds turku pesudoanonymized oid to identity" do
-        pseudoanonymized_oid = Digest::MD5.hexdigest("OID:#{oid}:#{Rails.application.secrets.secret_key_base}")
+        pseudoanonymized_oid = Digest::SHA256.hexdigest("OID:#{oid}:#{Rails.application.secret_key_base}")
         expect(Decidim::Identity.last.turku_oid).to eq(pseudoanonymized_oid)
       end
     end

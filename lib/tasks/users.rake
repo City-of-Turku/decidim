@@ -34,7 +34,7 @@ namespace :users do
       next
     end
 
-    digest = Digest::MD5.hexdigest("#{identity.uid}:#{Rails.application.secrets.secret_key_base}")
+    digest = Digest::SHA256.hexdigest("#{identity.uid}:#{Rails.application.secret_key_base}")
     user.email = "tunnistamo-#{digest}@#{user.organization.host}"
     user.unconfirmed_email = nil
     user.skip_reconfirmation!

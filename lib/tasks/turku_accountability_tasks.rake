@@ -38,8 +38,11 @@ namespace :turku do
       Decidim::Accountability::Result.create!(
         title: project.title,
         description: project.description,
+        # Leaving category and scope untouched because of old data
         category: project.category,
         scope: project.scope || project.budget.scope,
+        # --------------------------------------------------------
+        taxonomies: project.taxonomies,
         component: accountability_component,
         status: status,
         progress: status&.progress || 0

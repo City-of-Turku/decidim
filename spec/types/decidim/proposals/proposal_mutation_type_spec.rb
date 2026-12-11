@@ -50,9 +50,11 @@ module Decidim
       end
 
       context "when non admin user is logged in" do
-        describe "try to answer to porposal" do
-          it "raises error" do
-            expect { response }.to raise_error(Decidim::Apiext::ActionForbidden)
+        describe "try to answer the proposal" do
+          it "does not answer the proposal" do
+            expect(response[:answer]).to be_nil
+            expect(model.reload.proposal_state).to be_nil
+            expect(model.answer).to be_blank
           end
         end
       end

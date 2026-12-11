@@ -72,8 +72,8 @@ namespace :turku do
 
         impersonated = Decidim::ImpersonationLog.where(user: order.user).any?
 
-        user_hash = Digest::MD5.hexdigest("#{ANONYMIZER_SALT}:#{order.user.id}")
-        order_hash = Digest::MD5.hexdigest("#{ANONYMIZER_SALT}:#{order.id}")
+        user_hash = Digest::SHA256.hexdigest("#{ANONYMIZER_SALT}:#{order.user.id}")
+        order_hash = Digest::SHA256.hexdigest("#{ANONYMIZER_SALT}:#{order.id}")
 
         votes << {
           user_hash: user_hash,

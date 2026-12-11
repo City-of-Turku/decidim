@@ -31,8 +31,8 @@ module CreateOmniauthRegistrationExtensions
       @anonymized_oid ||= begin
         turku_oid = form.raw_data.dig(:extra, :raw_info, :oid)
         if turku_oid
-          salt = Rails.application.secrets.secret_key_base
-          Digest::MD5.hexdigest("OID:#{turku_oid}:#{salt}")
+          salt = Rails.application.secret_key_base
+          Digest::SHA256.hexdigest("OID:#{turku_oid}:#{salt}")
         end
       end
     end

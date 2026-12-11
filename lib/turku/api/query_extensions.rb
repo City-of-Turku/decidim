@@ -28,7 +28,7 @@ module Turku
       end
 
       def pseudoanonymized(oid)
-        Digest::MD5.hexdigest("OID:#{oid}:#{Rails.application.secrets.secret_key_base}")
+        Decidim::OmniauthRegistrationForm.create_signature("tunnistamo", oid)
       end
 
       def admin_find_user(**args)

@@ -78,14 +78,14 @@ class TurkuDocumentsAuthorizationHandler < Decidim::AuthorizationHandler
   end
 
   def unique_id
-    Digest::MD5.hexdigest(
-      "DOC:#{pin}:#{Rails.application.secrets.secret_key_base}"
+    Digest::SHA256.hexdigest(
+      "DOC:#{pin}:#{Rails.application.secret_key_base}"
     )
   end
 
   def pin_digest
-    Digest::MD5.hexdigest(
-      "FI:#{pin}:#{Rails.application.secrets.secret_key_base}"
+    Digest::SHA256.hexdigest(
+      "FI:#{pin}:#{Rails.application.secret_key_base}"
     )
   end
 
@@ -96,15 +96,15 @@ class TurkuDocumentsAuthorizationHandler < Decidim::AuthorizationHandler
   end
 
   def generate_context_verification(context)
-    salt = Rails.application.secrets.secret_key_base
-    Digest::MD5.hexdigest("#{salt}-#{context}")
+    salt = Rails.application.secret_key_base
+    Digest::SHA256.hexdigest("#{salt}-#{context}")
   end
 
   def determine_context(verification)
     salt = Rails.application.secrets.secret_key_base
 
     [:impersonation, :user].each do |context|
-      return context if verification == Digest::MD5.hexdigest("#{salt}-#{context}")
+      return context if verification == Digest::SHA256.hexdigest("#{salt}-#{context}")
     end
 
     nil

@@ -54,7 +54,7 @@ module Decidim
         end
 
         before do
-          identity.update(turku_oid: Digest::MD5.hexdigest("OID:#{oid}:#{Rails.application.secrets.secret_key_base}"))
+          identity.update(turku_oid: Decidim::OmniauthRegistrationForm.create_signature("tunnistamo", oid))
         end
 
         it "returns activity's id" do
