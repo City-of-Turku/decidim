@@ -42,7 +42,7 @@ namespace :turku do
       project_votes = {}
       project_pending_votes = {}
 
-      Decidim::Budgets::Order.where(budget: budget).each do |order|
+      Decidim::Budgets::Order.where(budget:).each do |order|
         total = 0
         project_ids = []
         order.projects.each do |p|
@@ -76,14 +76,14 @@ namespace :turku do
         order_hash = Digest::SHA256.hexdigest("#{ANONYMIZER_SALT}:#{order.id}")
 
         votes << {
-          user_hash: user_hash,
+          user_hash:,
           impersonated_user: impersonated ? 1 : 0,
-          order_hash: order_hash,
+          order_hash:,
           voted_project_ids: project_ids.join(","),
           voted_projects_count: order.projects.count,
           voted_amount: total,
-          identity: identity,
-          postal_code: postal_code,
+          identity:,
+          postal_code:,
           age: age.to_s,
           finished: order.checked_out? ? 1 : 0,
           checked_out_at: order.checked_out_at
@@ -97,10 +97,10 @@ namespace :turku do
 
         {
           id: project.id,
-          title: title,
+          title:,
           budget: project.budget_amount,
           votes: single_votes,
-          pending_votes: pending_votes
+          pending_votes:
         }
       end
 
@@ -115,10 +115,10 @@ namespace :turku do
   # rubocop:disable Metrics/CyclomaticComplexity
   def user_metadata(user)
     authorization = Decidim::Authorization.where(
-      user: user,
+      user:,
       name: "tunnistamo_idp"
     ).order(:created_at).last || Decidim::Authorization.where(
-      user: user,
+      user:,
       name: "turku_documents_authorization_handler"
     ).order(:created_at).last
     return unless authorization

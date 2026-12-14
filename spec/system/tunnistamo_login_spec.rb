@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-describe "Tunnistamo login", type: :system do
+describe "Tunnistamo login" do
   let(:organization) { create(:organization) }
 
   context "when omniauth login" do
@@ -11,19 +11,19 @@ describe "Tunnistamo login", type: :system do
         provider: :tunnistamo,
         uid: SecureRandom.uuid,
         info: {
-          email: email,
+          email:,
           name: tunnistamo_user_name
         },
         extra: {
           raw_info: {
-            oid: oid,
+            oid:,
             birthdate: "1985-07-15"
           }
         }
       )
     end
-    let(:tunnistamo_user_name) { ::Faker::Name.name }
-    let(:email) { ::Faker::Internet.email }
+    let(:tunnistamo_user_name) { Faker::Name.name }
+    let(:email) { Faker::Internet.email }
     let(:oid) { Faker::Internet.uuid }
 
     before do
@@ -45,8 +45,8 @@ describe "Tunnistamo login", type: :system do
   end
 
   def tunnistamo_login
-    click_link "Log in"
-    click_on "Sign in with Tunnistamo"
-    click_button "I agree with these terms"
+    click_link "Kirjaudu"
+    click_on "Tunnistaudu Tunnistamo-tunnuksella"
+    click_button "Hyväksyn nämä ehdot"
   end
 end

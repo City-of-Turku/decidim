@@ -8,7 +8,7 @@ module Turku
 
         ::Decidim::ActionLog.where(
           user: object,
-          visibility: visibility,
+          visibility:,
           organization: context[:current_organization]
         )
       end

@@ -10,7 +10,7 @@ module LineItemsExtensions
     private
 
     def set_help_modal
-      @show_help_modal = Decidim::Budgets::Order.find_by(user: current_user, budget: budget).blank?
+      @show_help_modal = Decidim::Budgets::Order.find_by(user: current_user, budget:).blank?
     end
   end
 end

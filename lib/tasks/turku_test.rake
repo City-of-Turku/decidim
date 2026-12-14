@@ -27,16 +27,16 @@ namespace :turku_test do
       attributes = {
         title: { fi: row["title/fi"] },
         body: { fi: row["body/fi"] },
-        scope: scope,
-        component: component,
+        scope:,
+        component:,
         address: row["address"],
         latitude: row["latitude"],
         longitude: row["longitude"],
         published_at: Time.current
       }
       Decidim::Proposals::ProposalBuilder.create(
-        attributes: attributes,
-        author: author,
+        attributes:,
+        author:,
         action_user: author
       )
     end
@@ -58,15 +58,15 @@ namespace :turku_test do
       "info+turkutest9@mainiotech.fi",
       "info+turkutest10@mainiotech.fi"
     ].map do |email|
-      user = Decidim::User.entire_collection.find_by(email: email)
+      user = Decidim::User.entire_collection.find_by(email:)
       unless user
         pw = SecureRandom.hex
         name = Faker::Name.name
         user = Decidim::User.new(
-          organization: organization,
-          email: email,
-          name: name,
-          nickname: Decidim::UserBaseEntity.nicknamize(name, organization: organization),
+          organization:,
+          email:,
+          name:,
+          nickname: Decidim::UserBaseEntity.nicknamize(name, organization:),
           confirmed_at: Time.current,
           published_at: Time.current,
           password: pw,

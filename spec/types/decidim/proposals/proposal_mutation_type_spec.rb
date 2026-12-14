@@ -28,9 +28,9 @@ module Decidim
                   state: "#{state}",
                   answerContent:
                   {
-                    en: \"#{answer_en}\",
-                    fi: \"#{answer_fi}\",
-                    sv: \"#{answer_sv}\"
+                    en: "#{answer_en}",
+                    fi: "#{answer_fi}",
+                    sv: "#{answer_sv}"
                   }
                 }
               }
@@ -51,8 +51,8 @@ module Decidim
 
       context "when non admin user is logged in" do
         describe "try to answer the proposal" do
-          it "does not answer the proposal" do
-            expect(response[:answer]).to be_nil
+          it "raises error" do
+            expect { response }.to raise_error(Decidim::Api::Errors::MutationNotAuthorizedError)
             expect(model.reload.proposal_state).to be_nil
             expect(model.answer).to be_blank
           end
@@ -86,14 +86,14 @@ module Decidim
                       state: "accepted"
                       cost: #{cost}
                       costReport: {
-                        en: \"#{cost_report[:en]}\",
-                        fi: \"#{cost_report[:fi]}\",
-                        sv: \"#{cost_report[:sv]}\"
+                        en: "#{cost_report[:en]}",
+                        fi: "#{cost_report[:fi]}",
+                        sv: "#{cost_report[:sv]}"
                       }
                       executionPeriod: {
-                        en: \"#{execution_period[:en]}\",
-                        fi: \"#{execution_period[:fi]}\",
-                        sv: \"#{execution_period[:sv]}\"
+                        en: "#{execution_period[:en]}",
+                        fi: "#{execution_period[:fi]}",
+                        sv: "#{execution_period[:sv]}"
                       }
                     }
                   }

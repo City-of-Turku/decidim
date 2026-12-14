@@ -61,12 +61,12 @@ class TurkuDocumentsAuthorizationHandler < Decidim::AuthorizationHandler
 
     super.merge(
       document_type: sanitized_document_type,
-      gender: gender,
-      date_of_birth: date_of_birth,
-      pin_digest: pin_digest,
-      first_name: first_name,
-      last_name: last_name,
-      postal_code: postal_code,
+      gender:,
+      date_of_birth:,
+      pin_digest:,
+      first_name:,
+      last_name:,
+      postal_code:,
       municipality: "853"
     )
   end

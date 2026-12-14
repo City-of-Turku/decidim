@@ -12,8 +12,10 @@ class AddCommentableCounterCacheToProposals < ActiveRecord::Migration[5.2]
   end
 
   def change
-    add_column :decidim_proposals_proposals, :comments_count, :integer, null: false, default: 0, index: true
-    add_column :decidim_proposals_collaborative_drafts, :comments_count, :integer, null: false, default: 0, index: true
+    add_column :decidim_proposals_proposals, :comments_count, :integer, null: false, default: 0
+    add_index :decidim_proposals_proposals, :comments_count
+    add_column :decidim_proposals_collaborative_drafts, :comments_count, :integer, null: false, default: 0
+    add_index :decidim_proposals_collaborative_drafts, :comments_count
     Proposal.reset_column_information
     Proposal.unscoped.find_each(&:update_comments_count)
     CollaborativeDraft.unscoped.reset_column_information

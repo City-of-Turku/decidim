@@ -4,6 +4,7 @@
 # This file has been modified by `decidim upgrade:migrations` task on 2026-12-10 07:57:02 UTC
 class AddPublishedAtToProcesses < ActiveRecord::Migration[5.0]
   def change
-    add_column :decidim_participatory_processes, :published_at, :datetime, index: true
+    add_column :decidim_participatory_processes, :published_at, :datetime
+    add_index :decidim_participatory_processes, :published_at
   end
 end

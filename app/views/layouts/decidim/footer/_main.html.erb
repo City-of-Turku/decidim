@@ -1,9 +1,5 @@
 <div class="main-footer">
-  <% if current_organization.official_img_footer? %>
-    <%= link_to current_organization.official_url, class: "main-footer__badge" do %>
-      <%= image_tag current_organization.official_img_footer.url.to_s , alt: current_organization.name %>
-    <% end %>
-  <% end %>
+  <%= render partial: "layouts/decidim/footer/main_intro" %>
   <div class="row container flex flex-col justify-start gap-8 pt-4 min-h-52 sm:flex-row">
     <div class="medium-3 w-fit column inline px-4">
       <% if current_organization %>

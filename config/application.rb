@@ -37,7 +37,7 @@ module DecidimTurku
       require "turku/api/author_interface_extensions"
       require "turku/api/user_type_extensions"
 
-      Decidim::Api::QueryType.include Turku::Api::QueryExtensions
+      Decidim::Api::QueryType.prepend Turku::Api::QueryExtensions
       Decidim::Core::AuthorInterface.include Turku::Api::AuthorInterfaceExtensions
       Decidim::Core::UserType.include Turku::Api::UserTypeExtensions
     end

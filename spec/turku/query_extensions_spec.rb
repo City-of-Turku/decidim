@@ -13,7 +13,7 @@ module Decidim
       let(:current_user) { create(:user, :confirmed, :admin, organization: current_organization) }
 
       context "when user has voted" do
-        let(:identity) { create(:identity, user: user, provider: "tunnistamo", uid: "12345") }
+        let(:identity) { create(:identity, user:, provider: "tunnistamo", uid: "12345") }
         let(:oid) { SecureRandom.uuid }
         # Have to use a manual creation for actionlogs since apiext changes the belongs_to user connection
         # to polymorphic
@@ -24,9 +24,9 @@ module Decidim
             user_type: user.class.polymorphic_name,
             action: "checkout",
             resource: order,
-            component: component,
+            component:,
             participatory_space: component.participatory_space,
-            visibility: visibility,
+            visibility:,
             extra: {}
           )
         end
@@ -37,8 +37,8 @@ module Decidim
             organization: current_organization
           )
         end
-        let(:budget) { create(:budget, component: component) }
-        let!(:order) { create(:order, :with_projects, user: user, budget: budget) }
+        let(:budget) { create(:budget, component:) }
+        let!(:order) { create(:order, :with_projects, user:, budget:) }
         let(:query) do
           %(
             {
@@ -54,7 +54,7 @@ module Decidim
         end
 
         before do
-          identity.update(turku_oid: Decidim::OmniauthRegistrationForm.create_signature("tunnistamo", oid))
+          identity.update(turku_oid: Digest::SHA256.hexdigest("OID:#{oid}:#{Rails.application.secret_key_base}"))
         end
 
         it "returns activity's id" do

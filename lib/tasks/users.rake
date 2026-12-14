@@ -28,7 +28,7 @@ namespace :users do
       next
     end
 
-    identity = Decidim::Identity.find_by(provider: "tunnistamo", user: user)
+    identity = Decidim::Identity.find_by(provider: "tunnistamo", user:)
     unless identity
       puts "The user has not been identified with Tunnistamo."
       next

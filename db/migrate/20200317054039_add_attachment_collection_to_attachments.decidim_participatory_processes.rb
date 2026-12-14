@@ -4,7 +4,8 @@
 # This file has been modified by `decidim upgrade:migrations` task on 2026-12-10 07:57:02 UTC
 class AddAttachmentCollectionToAttachments < ActiveRecord::Migration[5.1]
   def change
-    add_column :decidim_attachments, :attachment_collection_id, :integer, null: true, index: { name: "index_decidim_attachments_attachment_collection_id" }
+    add_column :decidim_attachments, :attachment_collection_id, :integer, null: true
+    add_index :decidim_attachments, :attachment_collection_id, name: "index_decidim_attachments_attachment_collection_id"
     add_foreign_key :decidim_attachments, :decidim_attachment_collections, column: :attachment_collection_id, on_delete: :nullify,
                                                                            name: "fk_decidim_attachments_attachment_collection_id"
   end

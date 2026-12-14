@@ -4,15 +4,15 @@ require "rails_helper"
 
 describe "rake turku:accountability:import_results_from_projects", type: :task do
   let(:organization) { create(:organization) }
-  let(:participatory_space) { create(:participatory_process, organization: organization) }
+  let(:participatory_space) { create(:participatory_process, organization:) }
 
-  let(:accountability_component) { create(:component, manifest_name: "accountability", participatory_space: participatory_space, published_at: accountability_compoennt_published_at) }
+  let(:accountability_component) { create(:component, manifest_name: "accountability", participatory_space:, published_at: accountability_compoennt_published_at) }
   let(:accountability_compoennt_published_at) { nil }
   let!(:accountability_statuses) { create_list(:status, 3, component: accountability_component) }
 
-  let(:budget_component) { create(:component, manifest_name: "budgets", participatory_space: participatory_space) }
+  let(:budget_component) { create(:component, manifest_name: "budgets", participatory_space:) }
   let(:budget) { create(:budget, component: budget_component, total_budget: 26_000_000) }
-  let(:project) { create(:project, budget: budget, selected_at: selected_at) }
+  let(:project) { create(:project, budget:, selected_at:) }
   let(:selected_at) { Time.current }
 
   let(:task) { :"turku:accountability:import_results_from_projects" }
@@ -65,7 +65,7 @@ describe "rake turku:accountability:import_results_from_projects", type: :task d
         it_behaves_like "import project to result"
 
         context "when project is linked to proposals" do
-          let(:proposals_component) { create(:component, manifest_name: "proposals", participatory_space: participatory_space) }
+          let(:proposals_component) { create(:component, manifest_name: "proposals", participatory_space:) }
           let(:linked_proposals) { create_list(:proposal, 3, component: proposals_component) }
 
           before do
@@ -94,10 +94,10 @@ describe "rake turku:accountability:import_results_from_projects", type: :task d
       end
 
       context "when project has a category" do
-        let(:category) { create :category, participatory_space: participatory_space }
+        let(:category) { create(:category, participatory_space:) }
 
         before do
-          project.update(category: category)
+          project.update(category:)
         end
 
         it "adds category to result" do
@@ -109,10 +109,10 @@ describe "rake turku:accountability:import_results_from_projects", type: :task d
       end
 
       context "when project has a scope" do
-        let(:scope) { create :scope, organization: }
+        let(:scope) { create(:scope, organization:) }
 
         before do
-          project.update(scope: scope)
+          project.update(scope:)
         end
 
         it "adds category to result" do
@@ -160,8 +160,8 @@ describe "rake turku:accountability:import_results_from_projects", type: :task d
     end
 
     context "when there are many projects" do
-      let(:project2) { create(:project, budget: budget) }
-      let(:project3) { create(:project, budget: budget, selected_at: selected_at) }
+      let(:project2) { create(:project, budget:) }
+      let(:project3) { create(:project, budget:, selected_at:) }
       let!(:projects) { [project, project2, project3] }
 
       it "creates result on every selected project" do

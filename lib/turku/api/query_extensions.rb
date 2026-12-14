@@ -5,7 +5,7 @@ require "turku/api/activity_type"
 module Turku
   module Api
     module QueryExtensions
-      def self.included(type)
+      def self.prepended(type)
         user_field = type.own_fields["user"]
         user_field.argument :oid, GraphQL::Types::String, "The UID of the participant", required: false
       end
@@ -16,9 +16,9 @@ module Turku
 
           id = Decidim::Identity.find_by(turku_oid: pseudoanonymized(oid))&.user&.id&.to_s || id
         end
-        return admin_find_user(id: id, nickname: nickname) if current_user_admin?
+        return admin_find_user(id:, nickname:) if current_user_admin?
 
-        Decidim::Core::UserEntityFinder.new.call(object, { id: id, nickname: nickname }, context)
+        super(id:, nickname:)
       end
 
       private
@@ -28,7 +28,7 @@ module Turku
       end
 
       def pseudoanonymized(oid)
-        Decidim::OmniauthRegistrationForm.create_signature("tunnistamo", oid)
+        Digest::SHA256.hexdigest("OID:#{oid}:#{Rails.application.secret_key_base}")
       end
 
       def admin_find_user(**args)

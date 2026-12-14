@@ -70,7 +70,7 @@ class TurkuTunnistamoActionAuthorizer < Decidim::Verifications::DefaultActionAut
     return true unless authorization.user
 
     Decidim::Budgets::Order.where(
-      budget: Decidim::Budgets::Budget.where(component: component),
+      budget: Decidim::Budgets::Budget.where(component:),
       user: authorization.user
     ).where.not(checked_out_at: nil).count.zero?
   end
@@ -112,7 +112,7 @@ class TurkuTunnistamoActionAuthorizer < Decidim::Verifications::DefaultActionAut
         key: "too_young",
         params: {
           scope: "turku_tunnistamo_action_authorizer.restrictions",
-          minimum_age: minimum_age
+          minimum_age:
         }
       }
     end
@@ -161,7 +161,7 @@ class TurkuTunnistamoActionAuthorizer < Decidim::Verifications::DefaultActionAut
         key: "too_young",
         params: {
           scope: "turku_tunnistamo_action_authorizer.restrictions",
-          minimum_age: minimum_age
+          minimum_age:
         }
       }
     end

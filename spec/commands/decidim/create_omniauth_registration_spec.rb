@@ -12,8 +12,8 @@ module Decidim
     let(:form) do
       Decidim::OmniauthRegistrationForm.from_params(
         email: verified_email,
-        unconfirmed_email: unconfirmed_email,
-        email_confirmed: email_confirmed,
+        unconfirmed_email:,
+        email_confirmed:,
         name: "John Doe",
         nickname: "john_doe",
         provider: "tunnistamo",
@@ -59,8 +59,8 @@ module Decidim
       end
 
       context "with an unconfirmed existing user without confirmation token" do
-        let!(:user) { create(:user, organization: organization) }
-        let!(:identity) { create(:identity, user: user, provider: form.provider, uid: form.uid) }
+        let!(:user) { create(:user, organization:) }
+        let!(:identity) { create(:identity, user:, provider: form.provider, uid: form.uid) }
 
         it "creates a confirmation token during the omniauth registration creation" do
           user.update!(confirmation_token: nil)

@@ -19,12 +19,12 @@ module Turku
           organization: current_organization,
           user_id: user.id,
           user_type: user.class.polymorphic_name,
-          action: action,
-          resource: resource,
-          participatory_space: participatory_space,
-          visibility: visibility,
+          action:,
+          resource:,
+          participatory_space:,
+          visibility:,
           created_at: 1.minute.ago,
-          extra: extra
+          extra:
         )
       end
       let(:action) { "publish" }

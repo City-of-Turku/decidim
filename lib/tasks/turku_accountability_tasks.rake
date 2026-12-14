@@ -44,7 +44,7 @@ namespace :turku do
         # --------------------------------------------------------
         taxonomies: project.taxonomies,
         component: accountability_component,
-        status: status,
+        status:,
         progress: status&.progress || 0
       )
     end
