@@ -45,6 +45,12 @@ $card-padding: 1.5rem;
   &.turku-notopborder{
     @apply border-t-0;
   }
+
+  &__list {
+    &-title_large {
+      @apply text-[#006bb6];
+    }
+  }
 }
 
 // The .comment-thread extends the .card class above. This would hide the
@@ -135,6 +141,43 @@ a.card{
     // Without this, some of the items could be unclicable in mobile.
     @apply break-words;
   }
+
+  a {
+    @apply no-underline;
+
+    p.h3 {
+      @apply text-[#006bb6];
+    }
+
+    &:hover {
+      p.h3 {
+        @apply underline;
+      }
+    }
+
+    &:focus {
+      p.h3 {
+        @apply underline;
+      }
+    }
+  }
+
+  &__item {
+    .explore-link {
+      .button.is-hover,
+      .button.is-focus,
+      .button:not([disabled]):not([class*="button__text"]):not(label):hover,
+      .button:not([disabled]):not([class*="button__text"]):not(label):focus {
+        &.button__secondary {
+          @apply text-white bg-primary border-primary;
+
+          svg {
+            @apply fill-white;
+          }
+        }
+      }
+    }
+  }
 }
 
 .page-card {
@@ -148,3 +191,4 @@ a.card{
     @apply px-4;
   }
 }
+

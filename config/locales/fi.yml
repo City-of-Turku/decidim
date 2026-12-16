@@ -340,3 +340,6 @@ fi:
       opas_adfs: OpasID
       other: Tunnistamo
       turku_suomifi: Suomi.fi
+  time:
+    formats:
+      time_of_day_with_time_zone: "%H:%M %Z"

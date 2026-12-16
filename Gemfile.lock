@@ -37,7 +37,7 @@ GIT
 
 GIT
   remote: https://github.com/mainio/decidim-module-nav.git
-  revision: b3d9c189fffe06ca6ab7940d840b9a9f3c9064a9
+  revision: 207a8abd4a39fc548fc7cddd63725959ca32a7f8
   branch: main
   specs:
     decidim-nav (0.32.0)

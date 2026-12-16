@@ -87,14 +87,14 @@ module DecidimTurku
       # Run before every request in development.
       config.to_prepare do
         # Cell extensions
-        ::Decidim::Budgets::BudgetListItemCell.include(
-          BudgetListItemCellExtensions
-        )
         ::Decidim::Budgets::BudgetInformationModalCell.include(
           BudgetInformationModalExtensions
         )
         ::Decidim::Budgets::BudgetsListCell.include(
           BudgetsListCellExtensions
+        )
+        ::Decidim::CardGCell.include(
+          CardGCellExtensions
         )
 
         # Form extensions

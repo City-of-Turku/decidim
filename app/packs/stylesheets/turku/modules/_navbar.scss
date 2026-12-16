@@ -1,17 +1,17 @@
 #menu-bar {
-  @apply bg-[--primary] border-none text-white lg:flex;
+  @apply bg-[#404040] border-none text-white lg:flex;
 
   .menu__bar-container {
     @apply container justify-start;
 
     .menu__bar-element {
-      @apply h-full -outline-offset-1 focus:outline-[#e40c69] focus-visible:outline-[#e40c69];
+      @apply h-full -outline-offset-1 focus:outline-[--primary] focus-visible:outline-[--primary];
 
       &--link {
-        @apply text-white shadow-none my-0 h-full -outline-offset-1 focus:outline-[#e40c69] focus-visible:outline-[#e40c69];
+        @apply text-white shadow-none my-0 h-full -outline-offset-1 focus:outline-[--primary] focus-visible:outline-[--primary];
 
         &:hover {
-          @apply bg-[#01835e];
+          @apply bg-[--secondary] rounded-none;
 
           span {
             @apply underline;
@@ -20,16 +20,31 @@
       }
 
       .menu-element {
-        @apply h-full -outline-offset-1 focus:outline-[#e40c69] focus-visible:outline-[#e40c69];
+        @apply h-full -outline-offset-1 focus:outline-[--primary] focus-visible:outline-[--primary];
+      }
+    }
+  }
+
+  .menu__bar-element--link {
+    &:hover,
+    &:focus {
+      &::after {
+        @apply bg-secondary;
       }
     }
   }
 }
 
 .active-link {
-  @apply text-white bg-secondary;
+  @apply text-white bg-primary;
 
   &::after {
     @apply hidden;
+  }
+}
+
+body {
+  .button.active-link {
+    @apply rounded-none;
   }
 }

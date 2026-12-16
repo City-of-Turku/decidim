@@ -19,6 +19,10 @@ body {
         color: darken($anchor-color, 10%);
       }
     }
+
+    &__secondary {
+      @apply bg-primary focus:outline-primary;
+    }
   }
 }
 
@@ -39,7 +43,7 @@ a.button{
 .button:not([disabled]):not([class*=button__text]):not(label):hover,
 .button:not([disabled]):not([class*=button__text]):not(label):focus {
   &.button__secondary {
-    @apply text-white bg-secondary border-secondary brightness-90;
+    @apply text-white bg-primary border-primary brightness-90;
 
     svg {
       @apply fill-white;

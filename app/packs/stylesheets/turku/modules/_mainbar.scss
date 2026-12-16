@@ -4,6 +4,12 @@
       @apply w-[113px] h-[45px];
     }
 
+    &__search {
+      button {
+        @apply bg-[--primary] rounded-r shadow-[1px_0_0_0_#e40c69,0_-1px_0_0_#e40c69,0_1px_0_0_#e40c69];
+      }
+    }
+
     #mobile-buttons {
       .main-bar__links {
         &-desktop__item {
@@ -21,19 +27,21 @@
             @apply text-[#006bb6];
 
             &:hover {
-              @apply text-[#017151];
+              @apply text-[--secondary];
             }
           }
         }
 
         .main-bar__links-desktop__item {
           &:hover {
+            @apply text-secondary;
+
             svg {
-              @apply fill-[#017151];
+              @apply fill-[--secondary];
             }
 
             span {
-              @apply text-[#017151];
+              @apply text-[--secondary];
             }
           }
 
@@ -44,6 +52,49 @@
           span {
             @apply text-[#006bb6];
           }
+        }
+      }
+    }
+  }
+}
+
+header {
+  .main-bar {
+    &__search {
+      form {
+        @apply rounded-l rounded-r-md;
+      }
+    }
+  }
+}
+
+#dropdown-menu-account {
+  .dropdown {
+    &__item {
+      .dropdown__button {
+        @apply text-[#006bb6];
+
+        svg {
+          @apply fill-[#006bb6];
+        }
+
+        &:hover {
+          @apply text-white;
+
+          svg {
+            @apply fill-white;
+          }
+          background-color: #006bb6 !important;
+        }
+      }
+
+      &:first-child .dropdown__button span {
+        @apply text-[#006bb6];
+      }
+
+      &:hover {
+        &:first-child .dropdown__button span {
+          @apply text-white;
         }
       }
     }

@@ -26,3 +26,37 @@ a,
 .page-title-wrapper{
   @apply text-left;
 }
+
+.listing-back-link {
+  @apply text-secondary;
+
+  svg {
+    @apply fill-secondary;
+  }
+}
+
+.projects-link {
+  @apply text-secondary;
+
+  svg {
+    @apply fill-secondary;
+  }
+}
+
+.activity {
+  &__content {
+    > div:first-child {
+      a {
+        @apply text-[#006bb6];
+      }
+    }
+  }
+}
+
+.author {
+  a.author__container {
+    .author__name {
+      @apply text-secondary;
+    }
+  }
+}

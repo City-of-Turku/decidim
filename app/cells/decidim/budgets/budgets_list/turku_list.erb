@@ -1,29 +1,26 @@
-<div id="budgets" class="card card--list card--list--budgets">
+<div id="budgets" class="card__list-list">
   <% if active_budgets.present? %>
     <% if completed_budgets.present? || locked_budgets.present? %>
-      <div>
-        <h2 class="heading3"><%= t(".active_budgets", count: active_budgets.count) %></h2>
-      </div>
+      <p class="h6"><%= t(".active_budgets", count: active_budgets.count) %></p>
     <% end %>
+
     <% active_budgets.each do |budget| %>
       <%= cell("decidim/budgets/budget_list_item", budget) %>
     <% end %>
   <% end %>
 
   <% if completed_budgets.present? %>
-    <div class="<%= "margin-top-3" if active_budgets.present? %>">
-      <h2 class="heading3"><%= t(".completed_budgets", count: completed_budgets.count) %></h2>
-    </div>
+    <p class="h6"><%= t(".completed_budgets", count: completed_budgets.count) %></p>
+
     <% completed_budgets.each do |budget| %>
       <%= cell("decidim/budgets/budget_list_item", budget) %>
     <% end %>
   <% end %>
 
   <% if locked_budgets.present? %>
-    <div class="margin-top-3">
-      <h2 class="heading3"><%= t(".locked_budgets") %></h2>
-      <p><%= t(".locked_explanation") %></p>
-    </div>
+    <p class="h6"><%= t(".locked_budgets") %></p>
+    <p><%= t(".locked_explanation") %></p>
+
     <% locked_budgets.each do |budget| %>
       <%= cell("decidim/budgets/budget_list_item", budget) %>
     <% end %>

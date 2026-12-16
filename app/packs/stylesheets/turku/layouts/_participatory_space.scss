@@ -1,0 +1,19 @@
+.participatory-space__nav-item {
+  @apply bg-secondary;
+}
+
+.steps {
+  &__step {
+    &.is-active {
+      .steps__step__number {
+        @apply bg-secondary border-secondary text-white text-[32px] font-bold;
+      }
+    }
+
+    &.is-future {
+      .steps__step__number {
+        @apply bg-white border-secondary text-secondary text-[32px] font-bold;
+      }
+    }
+  }
+}
