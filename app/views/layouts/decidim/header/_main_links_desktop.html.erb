@@ -1,0 +1,73 @@
+<div class="main-bar__links-desktop__item-wrapper">
+  <% if available_locales.length > 3 %>
+    <div class="language-choose relative">
+      <%= button_tag id: "menu-bar-trigger", data: { controller: "dropdown", target: "dropdown-menu-language" }, class: "dropdown__trigger" do %>
+          <%= t("name", scope: "locale") %>
+          <%= icon "arrow-down-s-line" %>
+      <% end %>
+
+      <div id="dropdown-menu-language" aria-hidden="true">
+        <ul class="dropdown dropdown__bottom">
+          <% (available_locales - [I18n.locale.to_s]).each do |locale| %>
+            <li class="dropdown__item">
+              <%= link_to(locale_name(locale), decidim.locale_path(locale:), class: "dropdown__button", method: :post, tabindex: "-1") %>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+  <% elsif available_locales.length > 1 %>
+    <nav class="simple-locales-container flex flex-row gap-2" aria-label="<%= t("layouts.decidim.language_chooser.choose_language") %>">
+      <% available_locales.each do |locale| %>
+        <%
+        cls = %w(locale p-2 text-md text-black hover:underline transition)
+        cls << "active-locale" if current_locale == locale
+        %>
+        <%= link_to locale_name(locale),
+                    decidim.locale_path(locale:),
+                    method: :post,
+                    lang: locale,
+                    class: cls.join(" "),
+                    aria: { current: (current_locale == locale ? "true" : nil) } %>
+      <% end %>
+    </nav>
+  <% end %>
+</div>
+
+<% if !current_user %>
+  <div>
+    <%= link_to decidim.new_user_session_path, class: "main-bar__links-desktop__item", "aria-label": t("layouts.decidim.header.log_in") do %>
+      <span><%= t("layouts.decidim.header.log_in") %></span>
+    <% end %>
+  </div>
+<% else %>
+  <div class="main-bar__dropdown-container">
+    <button id="trigger-dropdown-account" class="main-bar__dropdown-trigger" data-controller="dropdown" data-target="dropdown-menu-account">
+      <% unread_data = current_user_unread_data %>
+      <% if unread_data[:unread_items] %>
+        <%= content_tag :span, "", class: "main-bar__notification", data: unread_data %>
+      <% end %>
+      <% if current_user.avatar.attached? %>
+        <span class="main-bar__links-desktop__item">
+          <span class="main-bar__avatar">
+            <%= image_tag(
+                  current_user.attached_uploader(:avatar).variant_url(:thumb),
+                  alt: t("decidim.author.avatar", name: decidim_sanitize(current_user.avatar.name))
+                ) %>
+          </span>
+          <span><%= t("layouts.decidim.user_profile.account") %></span>
+        </span>
+      <% else %>
+        <span class="main-bar__links-desktop__item">
+          <%= icon "user-smile-line" %>
+          <span><%= t("layouts.decidim.user_profile.account") %></span>
+        </span>
+      <% end %>
+    </button>
+    <div id="dropdown-menu-account" aria-hidden="true">
+      <ul class="dropdown dropdown__bottom main-bar__dropdown">
+        <%= render partial: "layouts/decidim/header/main_links_dropdown", locals: { unread_data: } %>
+      </ul>
+    </div>
+  </div>
+<% end %>

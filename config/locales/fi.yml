@@ -304,6 +304,8 @@ fi:
       footer:
         data_consent_settings: Evästeasetukset
         feedback_link: Anna palautetta
+      header:
+        log_in: Kirjaudu sisään
   placeholder:
     description: Asukasbudjetti tulee 1.4.2020
     explanation: Kaupunki toteuttaa voittoisat suunnitelmat vuoden 2021 aikana.

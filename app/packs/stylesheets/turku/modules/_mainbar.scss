@@ -65,6 +65,14 @@ header {
         @apply rounded-l rounded-r-md;
       }
     }
+
+    &__links {
+      &-desktop {
+        &__item {
+          @apply text-[#006bb6];
+        }
+      }
+    }
   }
 }
 
